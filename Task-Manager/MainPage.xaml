@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Task_Manager.MainPage"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:vm="clr-namespace:Task_Manager.ViewModel"
+             Title="Main Page">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <toolkit:InvertedBoolConverter x:Key="InverseBoolConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            <HorizontalStackLayout Spacing="10">
+                <Entry Text="{Binding SearchBarText}" Placeholder="Search tasks..." WidthRequest="400"/>
+                <Picker Title="Filter by Priority" ItemsSource="{Binding Priorities}" SelectedItem="{Binding SelectedPriority}"></Picker>
+            </HorizontalStackLayout>
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}" />
+            <CollectionView
+                ItemsSource="{Binding Tasks}"
+                SelectionMode="Single"
+                SelectedItem="{Binding SelectedTask, Mode=TwoWay}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="LightGray" 
+                                StrokeThickness="1" 
+                                Padding="10" 
+                                Margin="0,5">
+                            <!-- W .NET 9/10 CornerRadius jest ustawiany TYLKO tutaj, w StrokeShape -->
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="5" />
+                            </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer 
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MainPageViewModel}}, Path=EditTaskCommand}"
+                                    CommandParameter="{Binding .}"
+                                    NumberOfTapsRequired="2" />
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout Spacing="5">
+                                <HorizontalStackLayout Spacing="5">
+                                    <CheckBox IsChecked="{Binding isCompleted}"/>
+                                    <Label Text="{Binding title}" FontSize="Medium"/>
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding priority}" FontSize="Small" TextColor="Gray"/>
+                                <Label Text="{Binding dueDate}" FontSize="Small" TextColor="Gray"/>
+                                <Button
+                                    Text="Delete"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MainPageViewModel}}, Path=DeleteTaskCommand}"
+                                    CommandParameter="{Binding}"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Button Text="Add Task" Command="{Binding AddTaskCommand}"/>
+            <Button Text="Logout" Command="{Binding LogoutCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"/>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

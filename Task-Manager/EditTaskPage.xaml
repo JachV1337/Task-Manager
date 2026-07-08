@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Task_Manager.EditTaskPage"
+             Title="EditTaskPage">
+    <VerticalStackLayout>
+        <Entry Placeholder="Task title" Text="{Binding TaskNew.title}"/>
+        <Entry Placeholder="Task description" Text="{Binding TaskNew.description}"/>
+        <DatePicker Date="{Binding TaskNew.dueDate}"/>
+        <Picker Title="Priority"
+                ItemsSource="{Binding Priorities}"
+                SelectedItem="{Binding TaskNew.priority}"/>
+        <Switch IsToggled="{Binding TaskNew.isCompleted}"/>
+        <Button
+            Text="Save"
+            Command="{Binding SaveCommand}"/>
+    </VerticalStackLayout>
+</ContentPage>
