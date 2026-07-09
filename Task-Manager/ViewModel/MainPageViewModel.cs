@@ -6,10 +6,10 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Text;
-using Task_Manager.Interface;
-using Task_Manager.Model;
+using Task_Manager.Core.Interface;
+using Task_Manager.Core.Model;
 using Task_Manager.Services;
-using static Task_Manager.Model.TaskItem;
+using Task_Manager.Core.Services;
 
 namespace Task_Manager.ViewModel
 {

@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;
-
+using Task_Manager.Infrastructure.Services;
+using Task_Manager.Core.Services;
 namespace Task_Manager
 {
     public static class MauiProgram
@@ -25,9 +26,14 @@ namespace Task_Manager
             builder.Services.AddTransient<ViewModel.MainPageViewModel>();
             builder.Services.AddTransient<ViewModel.AddTaskViewModel>();
             builder.Services.AddTransient<ViewModel.EditTaskViewModel>();
-            builder.Services.AddSingleton<Services.TaskDatabase>();
-            builder.Services.AddSingleton<Interface.ITaskRepository, Services.TaskRepository>();
-            builder.Services.AddSingleton<Services.TaskService>();
+            builder.Services.AddSingleton<TaskDatabase>();
+            builder.Services.AddSingleton<Core.Interface.ITaskRepository, TaskRepository>();
+            builder.Services.AddSingleton<TaskService>();
+            var path = Path.Combine(
+            FileSystem.AppDataDirectory,
+            "tasks.db");
+            builder.Services.AddSingleton(
+                new TaskDatabase(path));
             return builder.Build();
         }
     }

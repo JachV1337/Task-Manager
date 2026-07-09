@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using Task_Manager.Interface;
-using Task_Manager.Model;
-using Task_Manager.Common;
+using Task_Manager.Core.Interface;
+using Task_Manager.Core.Model;
 using Microsoft.Extensions.Logging;
+using Task_Manager.Core.Common;
 
-namespace Task_Manager.Services
+namespace Task_Manager.Core.Services
 {
     public class TaskService
     {

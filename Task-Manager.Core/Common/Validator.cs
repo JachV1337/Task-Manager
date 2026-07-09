@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Task_Manager.Common
+namespace Task_Manager.Core.Common
 {
     public static class Validator
     {

@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
-using Task_Manager.Interface;
-using Task_Manager.Model;
-using static Task_Manager.Model.TaskItem;
+using Task_Manager.Core.Interface;
+using Task_Manager.Core.Model;
+using static Task_Manager.Core.Model.TaskItem;
 
-namespace Task_Manager.Services
+namespace Task_Manager.Infrastructure.Services
 {
     public class TaskRepository : ITaskRepository
     {

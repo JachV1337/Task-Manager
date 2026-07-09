@@ -2,23 +2,26 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Task_Manager.Model;
-namespace Task_Manager.Services
+using Task_Manager.Core.Model;
+namespace Task_Manager.Infrastructure.Services
 {
     public class TaskDatabase
     {
         private SQLiteAsyncConnection _db;
+        private readonly string _databasePath;
+
+        public TaskDatabase(string databasePath)
+        {
+            _databasePath = databasePath;
+        }
 
         public async Task Init()
         {
             if (_db != null) return;
 
-            _db = new SQLiteAsyncConnection(
-                Path.Combine(FileSystem.AppDataDirectory, "tasks.db"));
+            _db = new SQLiteAsyncConnection(_databasePath);
 
             await _db.CreateTableAsync<TaskItem>();
-
-            Console.WriteLine("Tabela utworzona");
         }
 
         public Task<List<TaskItem>> GetTasks()
