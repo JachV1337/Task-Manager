@@ -21,41 +21,100 @@ namespace Task_Manager.Infrastructure.Services
         {
             await _db.Init();
             token.ThrowIfCancellationRequested();
-            return await _db.GetTasks();
+            var collectionDB = await _db.GetTasks();
+            var collectionModel = new List<TaskItem>();
+            foreach (var item in collectionDB)
+            {
+                collectionModel.Add(new TaskItem
+                {
+                    id = item.id,
+                    title = item.title,
+                    description = item.description,
+                    dueDate = item.dueDate,
+                    priority = item.priority,
+                    isCompleted = item.isCompleted
+                });
+            }
+            return collectionModel;
         }
         public async Task<List<TaskItem>> Search(string searchText,int priority,CancellationToken token)
         {
             await _db.Init();
             token.ThrowIfCancellationRequested();
             var allTasks = await _db.GetTasks();
+            var collectionDB = new List<TaskEntity>();
             Debug.WriteLine($"Searching for tasks with text: {searchText} and priority: {priority}");
             if (priority == -1)
             {
-                return allTasks.FindAll(t => t.title.Contains(searchText, StringComparison.OrdinalIgnoreCase));
+                collectionDB = allTasks.FindAll(t => t.title.Contains(searchText, StringComparison.OrdinalIgnoreCase));
             }
             else
             {
-                return allTasks.FindAll(t => t.title.Contains(searchText, StringComparison.OrdinalIgnoreCase) && t.priority == (PriorityEnum)priority);
+                collectionDB = allTasks.FindAll(t => t.title.Contains(searchText, StringComparison.OrdinalIgnoreCase) && t.priority == (PriorityEnum)priority);
             }
-            
+            var collectionModel = new List<TaskItem>();
+            if (collectionDB is not null)
+            {
+                foreach (var item in collectionDB)
+                {
+                    collectionModel.Add(new TaskItem
+                    {
+                        id = item.id,
+                        title = item.title,
+                        description = item.description,
+                        dueDate = item.dueDate,
+                        priority = item.priority,
+                        isCompleted = item.isCompleted
+                    });
+                }
+            }
+            return collectionModel;
         }
 
         public async Task Add(TaskItem item)
         {
             await _db.Init();
-            await _db.Add(item);
+            var taskMap = new TaskEntity
+            {
+                id = item.id,
+                title = item.title,
+                description = item.description,
+                dueDate = item.dueDate,
+                priority = item.priority,
+                isCompleted = item.isCompleted
+            }; 
+            await _db.Add(taskMap);
+            item.id = taskMap.id;
         }
 
         public async Task Update(TaskItem item)
         {
             await _db.Init();
-            await _db.Update(item);
+            var taskMap = new TaskEntity
+            {
+                id = item.id,
+                title = item.title,
+                description = item.description,
+                dueDate = item.dueDate,
+                priority = item.priority,
+                isCompleted = item.isCompleted
+            };
+            await _db.Update(taskMap);
         }
 
         public async Task Delete(TaskItem item)
         {
             await _db.Init();
-            await _db.Delete(item);
+            var taskMap = new TaskEntity
+            {
+                id = item.id,
+                title = item.title,
+                description = item.description,
+                dueDate = item.dueDate,
+                priority = item.priority,
+                isCompleted = item.isCompleted
+            };
+            await _db.Delete(taskMap);
         }
 
 

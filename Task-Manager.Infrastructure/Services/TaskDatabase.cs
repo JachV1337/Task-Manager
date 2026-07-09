@@ -21,19 +21,19 @@ namespace Task_Manager.Infrastructure.Services
 
             _db = new SQLiteAsyncConnection(_databasePath);
 
-            await _db.CreateTableAsync<TaskItem>();
+            await _db.CreateTableAsync<TaskEntity>();
         }
 
-        public Task<List<TaskItem>> GetTasks()
-            => _db.Table<TaskItem>().ToListAsync();
+        public Task<List<TaskEntity>> GetTasks()
+            => _db.Table<TaskEntity>().ToListAsync();
 
-        public Task<int> Add(TaskItem item)
+        public Task<int> Add(TaskEntity item)
             => _db.InsertAsync(item);
 
-        public Task<int> Update(TaskItem item)
+        public Task<int> Update(TaskEntity item)
             => _db.UpdateAsync(item);
 
-        public Task<int> Delete(TaskItem item)
+        public Task<int> Delete(TaskEntity item)
             => _db.DeleteAsync(item);
     }
 }
