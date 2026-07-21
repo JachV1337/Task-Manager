@@ -86,6 +86,23 @@ namespace Task_Manager.Infrastructure.Services
             await _db.Add(taskMap);
             item.id = taskMap.id;
         }
+        public async Task<TaskItem?> GetById(int id, CancellationToken token)
+        {
+            await _db.Init();
+            token.ThrowIfCancellationRequested();
+            var taskEntity = await _db.GetById(id);
+            if (taskEntity is null)
+                return null;
+            return new TaskItem
+            {
+                id = taskEntity.id,
+                title = taskEntity.title,
+                description = taskEntity.description,
+                dueDate = taskEntity.dueDate,
+                priority = taskEntity.priority,
+                isCompleted = taskEntity.isCompleted
+            };
+        }   
 
         public async Task Update(TaskItem item)
         {

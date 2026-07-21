@@ -40,6 +40,10 @@ namespace Task_Manager.Core.Services
             if (!validation.Success)
                 return validation;
 
+            var existing = await _repo.GetById(item.id, CancellationToken.None);
+
+            if (existing == null)
+                return Result.Fail("Task not found.");
 
             await _repo.Update(item);
 
@@ -53,6 +57,10 @@ namespace Task_Manager.Core.Services
 
             await _repo.Delete(item);
             return Result.Ok();
+        }
+        public async Task<TaskItem?> GetById(int id, CancellationToken token)
+        {
+            return await _repo.GetById(id, token);
         }
         public async Task<List<TaskItem>> Search(string searchText, string priority, CancellationToken token)
         {

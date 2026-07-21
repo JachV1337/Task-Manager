@@ -23,6 +23,11 @@ namespace Task_Manager.Infrastructure.Services
 
             await _db.CreateTableAsync<TaskEntity>();
         }
+        public Task<TaskEntity?> GetById(int id)
+        {
+            return _db.Table<TaskEntity>()
+                      .FirstOrDefaultAsync(x => x.id == id);
+        }
 
         public Task<List<TaskEntity>> GetTasks()
             => _db.Table<TaskEntity>().ToListAsync();
