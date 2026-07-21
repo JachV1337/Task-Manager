@@ -10,13 +10,14 @@ using Task_Manager.Core.Interface;
 using Task_Manager.Core.Model;
 using Task_Manager.Services;
 using Task_Manager.Core.Services;
+using Task_Manager.Infrastructure.Services;
 
 namespace Task_Manager.ViewModel
 {
     public partial class MainPageViewModel : ObservableObject
     {
         private readonly AuthService _authService;
-        private readonly TaskService _taskService;
+        private readonly ITaskApiService _taskApiService;
         [ObservableProperty]
         ObservableCollection<TaskItem> tasks = new();
         [ObservableProperty]
@@ -28,10 +29,10 @@ namespace Task_Manager.ViewModel
         [ObservableProperty]
         public string selectedPriority = "None";
         private CancellationTokenSource _ctsLoading;
-        public MainPageViewModel(AuthService authService, TaskService taskService)
+        public MainPageViewModel(AuthService authService, ITaskApiService taskApiService)
         {
             _authService = authService;
-            _taskService = taskService;
+            _taskApiService = taskApiService;
         
             /*WeakReferenceMessenger.Default.Register<TaskAddedMessage>(this, async (r, m) =>
             {
@@ -59,13 +60,13 @@ namespace Task_Manager.ViewModel
 
                 if (string.IsNullOrWhiteSpace(SearchBarText) && SelectedPriority == "None")
                 {
-                    tasks = await _taskService.GetAll(_ctsLoading.Token);
+                    tasks = await _taskApiService.GetAll();
                 }
                 else
                 {
-                    await Task.Delay(500, _ctsLoading.Token); // Debounce delay
-                     tasks = await _taskService.Search(SearchBarText, SelectedPriority, _ctsLoading.Token);
-                }
+                    /*await Task.Delay(500, _ctsLoading.Token); // Debounce delay
+                     tasks = await _taskApiService.Search(SearchBarText, SelectedPriority, _ctsLoading.Token);
+                */}
 
                 Tasks.Clear();
 
@@ -103,7 +104,8 @@ namespace Task_Manager.ViewModel
         {
             try
             {
-                var result = await _taskService.Delete(task);
+                Debug.WriteLine($"Deleting id: {task.id}");
+                var result = await _taskApiService.Delete(task.id);
                 if (result.Success)
                 {
                     Tasks.Remove(task);

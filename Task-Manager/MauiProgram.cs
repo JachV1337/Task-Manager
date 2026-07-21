@@ -1,7 +1,9 @@
 ﻿using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;
-using Task_Manager.Infrastructure.Services;
+using Task_Manager.Core.Interface;
 using Task_Manager.Core.Services;
+using Task_Manager.Infrastructure.Services;
+using Microsoft.Extensions.DependencyInjection;
 namespace Task_Manager
 {
     public static class MauiProgram
@@ -29,9 +31,11 @@ namespace Task_Manager
             builder.Services.AddSingleton<TaskDatabase>();
             builder.Services.AddSingleton<Core.Interface.ITaskRepository, TaskRepository>();
             builder.Services.AddSingleton<TaskService>();
-            var path = Path.Combine(
-            FileSystem.AppDataDirectory,
-            "tasks.db");
+            builder.Services.AddHttpClient<ITaskApiService, TaskApiService>(client =>
+            {
+                client.BaseAddress = new Uri("http://localhost:5087/");
+            });
+            var path = Path.Combine(FileSystem.AppDataDirectory,"tasks.db");
             builder.Services.AddSingleton(
                 new TaskDatabase(path));
             return builder.Build();

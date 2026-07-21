@@ -18,7 +18,7 @@ public class TasksController : ControllerBase
 
 
     [HttpGet]
-    public async Task<IActionResult> Get()
+    public async Task<IActionResult> GetAll()
     {
         var tasks = await _service.GetAll(CancellationToken.None);
 
@@ -76,6 +76,25 @@ public class TasksController : ControllerBase
         task.isCompleted = dto.isCompleted;
 
         var result = await _service.Update(task);
+
+        if (!result.Success)
+        {
+            return BadRequest(result.ErrorMessage);
+        }
+
+        return NoContent();
+    }
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var task = await _service.GetById(id, CancellationToken.None);
+
+        if (task == null)
+        {
+            return NotFound();
+        }
+
+        var result = await _service.Delete(task);
 
         if (!result.Success)
         {

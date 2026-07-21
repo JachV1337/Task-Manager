@@ -10,12 +10,14 @@ using Task_Manager.Core.Model;
 using Task_Manager.Services;
 using Task_Manager.Core.Services;
 using static Task_Manager.Core.Model.TaskItem;
+using Task_Manager.Infrastructure.Services;
+using Task_Manager.Core.Interface;
 
 namespace Task_Manager.ViewModel
 {
     public partial class AddTaskViewModel : ObservableObject
     {
-        public readonly TaskService _repo;
+        public readonly ITaskApiService _taskApiService;
         [ObservableProperty]
         private DateTime minimumDate = DateTime.Now;
         [ObservableProperty]
@@ -36,8 +38,8 @@ namespace Task_Manager.ViewModel
         private bool isBusy;
         public Array Priorities => Enum.GetValues(typeof(PriorityEnum));
 
-        public AddTaskViewModel(TaskService taskService) {
-            _repo = taskService;
+        public AddTaskViewModel(ITaskApiService taskApiService) {
+            _taskApiService = taskApiService;
         }
         [RelayCommand(CanExecute = nameof(CanSaveTask))]
         public async Task SaveTask()
@@ -52,7 +54,7 @@ namespace Task_Manager.ViewModel
                 priority = SelectedPriority,
                 dueDate = SelectedDate
             };
-            var result = await _repo.Add(newTask);
+            var result = await _taskApiService.Add(newTask);
             if (result.Success)
             {
                 Debug.WriteLine($"Nowe id po zapisie: {newTask.id}");

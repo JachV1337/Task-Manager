@@ -2,8 +2,10 @@
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using System.Diagnostics;
+using Task_Manager.Core.Interface;
 using Task_Manager.Core.Model;
 using Task_Manager.Core.Services;
+using Task_Manager.Infrastructure.Services;
 using static Task_Manager.Core.Model.TaskItem;
 
 namespace Task_Manager.ViewModel
@@ -11,7 +13,7 @@ namespace Task_Manager.ViewModel
     [QueryProperty(nameof(Task), "Task")]
     public partial class EditTaskViewModel : ObservableObject
     {
-        private readonly TaskService _repo;
+        private readonly ITaskApiService _taskApiService;
 
         private TaskItem originalTask;
 
@@ -20,9 +22,9 @@ namespace Task_Manager.ViewModel
 
         public Array Priorities => Enum.GetValues(typeof(PriorityEnum));
 
-        public EditTaskViewModel(TaskService taskService)
+        public EditTaskViewModel(ITaskApiService taskApiService)
         {
-            _repo = taskService;
+            _taskApiService = taskApiService;
         }
 
 
@@ -48,7 +50,7 @@ namespace Task_Manager.ViewModel
         [RelayCommand]
         public async Task Save()
         {
-            var result = await _repo.Update(TaskNew);
+            var result = await _taskApiService.Update(TaskNew);
             if (result.Success)
             {
                 await Shell.Current.GoToAsync("..");

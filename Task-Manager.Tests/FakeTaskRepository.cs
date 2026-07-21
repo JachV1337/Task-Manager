@@ -36,6 +36,11 @@ public class FakeTaskRepository : ITaskRepository
 
         return Task.CompletedTask;
     }
+    public Task<TaskItem?> GetById(int id, CancellationToken token)
+    {
+        var item = Tasks.FirstOrDefault(x => x.id == id);
+        return Task.FromResult(item);
+    }
 
 
     public Task Delete(TaskItem item)
