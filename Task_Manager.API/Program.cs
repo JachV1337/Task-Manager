@@ -1,3 +1,4 @@
+using Task_Manager.API.Middleware;
 using Task_Manager.Core.Interface;
 using Task_Manager.Core.Services;
 using Task_Manager.Infrastructure.Services;
@@ -33,6 +34,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseMiddleware<ExceptionMiddleware>();
 
 app.UseAuthorization();
 

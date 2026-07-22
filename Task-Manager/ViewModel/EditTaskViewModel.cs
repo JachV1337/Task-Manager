@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using System.Diagnostics;
+using Task_Manager.Core.DTO;
 using Task_Manager.Core.Interface;
 using Task_Manager.Core.Model;
 using Task_Manager.Core.Services;
@@ -15,10 +16,10 @@ namespace Task_Manager.ViewModel
     {
         private readonly ITaskApiService _taskApiService;
 
-        private TaskItem originalTask;
+        private UpdateTaskDto originalTask;
 
         [ObservableProperty]
-        private TaskItem taskNew;
+        private UpdateTaskDto taskNew;
 
         public Array Priorities => Enum.GetValues(typeof(PriorityEnum));
 
@@ -32,9 +33,7 @@ namespace Task_Manager.ViewModel
         {
             set
             {
-                originalTask = value;
-
-                TaskNew = new TaskItem
+                TaskNew = new UpdateTaskDto
                 {
                     id = value.id,
                     title = value.title,

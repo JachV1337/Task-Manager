@@ -1,5 +1,6 @@
 ﻿using System.Net.Http.Json;
 using Task_Manager.Core.Common;
+using Task_Manager.Core.DTO;
 using Task_Manager.Core.Interface;
 using Task_Manager.Core.Model;
 
@@ -29,7 +30,7 @@ public class TaskApiService : ITaskApiService
     }
 
 
-    public async Task<Result> Add(TaskItem item)
+    public async Task<Result> Add(CreateTaskDto item)
     {
         var response = await _client.PostAsJsonAsync("api/tasks", item);
 
@@ -43,7 +44,7 @@ public class TaskApiService : ITaskApiService
     }
 
 
-    public async Task<Result> Update(TaskItem item)
+    public async Task<Result> Update(UpdateTaskDto item)
     {
         var response = await _client.PutAsJsonAsync($"api/tasks/{item.id}", item);
 

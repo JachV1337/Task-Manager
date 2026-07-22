@@ -12,6 +12,7 @@ using Task_Manager.Core.Services;
 using static Task_Manager.Core.Model.TaskItem;
 using Task_Manager.Infrastructure.Services;
 using Task_Manager.Core.Interface;
+using Task_Manager.Core.DTO;
 
 namespace Task_Manager.ViewModel
 {
@@ -47,7 +48,7 @@ namespace Task_Manager.ViewModel
             if (IsBusy)
                 return;
             IsBusy = true;
-            var newTask = new TaskItem
+            var newTask = new CreateTaskDto
             {
                 title = TaskTitle,
                 description = TaskDescription,
@@ -57,7 +58,6 @@ namespace Task_Manager.ViewModel
             var result = await _taskApiService.Add(newTask);
             if (result.Success)
             {
-                Debug.WriteLine($"Nowe id po zapisie: {newTask.id}");
                 //WeakReferenceMessenger.Default.Send(new TaskAddedMessage());
                 // Here you would typically call a service to add the task to a database or API
                 // For demonstration purposes, we'll just simulate a delay
