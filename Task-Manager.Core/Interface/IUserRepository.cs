@@ -3,8 +3,7 @@
 public interface IUserRepository
 {
     Task<User?> GetByEmailAsync(
-        string email,
-        CancellationToken token);
+        string email);
 
     Task AddAsync(
         User user,

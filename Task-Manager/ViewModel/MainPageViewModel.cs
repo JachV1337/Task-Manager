@@ -8,7 +8,6 @@ using System.Diagnostics;
 using System.Text;
 using Task_Manager.Core.Interface;
 using Task_Manager.Core.Model;
-using Task_Manager.Services;
 using Task_Manager.Core.Services;
 using Task_Manager.Infrastructure.Services;
 
@@ -16,7 +15,6 @@ namespace Task_Manager.ViewModel
 {
     public partial class MainPageViewModel : ObservableObject
     {
-        private readonly AuthService _authService;
         private readonly ITaskApiService _taskApiService;
         [ObservableProperty]
         ObservableCollection<TaskItem> tasks = new();
@@ -29,9 +27,8 @@ namespace Task_Manager.ViewModel
         [ObservableProperty]
         public string selectedPriority = "None";
         private CancellationTokenSource _ctsLoading;
-        public MainPageViewModel(AuthService authService, ITaskApiService taskApiService)
+        public MainPageViewModel(ITaskApiService taskApiService)
         {
-            _authService = authService;
             _taskApiService = taskApiService;
         
             /*WeakReferenceMessenger.Default.Register<TaskAddedMessage>(this, async (r, m) =>
@@ -138,11 +135,11 @@ namespace Task_Manager.ViewModel
                 await Shell.Current.DisplayAlertAsync("Błąd", $"Nie udało się pobrać zadania: {ex.Message}", "OK");
             }
         }
-        [RelayCommand]
+        /*[RelayCommand]
         public async Task Logout()
         {
             _authService.Logout();
             await Shell.Current.GoToAsync("///LoginPage");
-        }
+        }*/
     }
 }

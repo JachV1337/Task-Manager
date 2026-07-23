@@ -13,5 +13,6 @@ namespace Task_Manager
         {
             return new Window(new AppShell());
         }
+
     }
 }

@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
 using Task_Manager.Core.Model;
-using Task_Manager.Services;
+using Task_Manager.Core.Services;
 using Task_Manager.Core.Services;
 using static Task_Manager.Core.Model.TaskItem;
 using Task_Manager.Infrastructure.Services;

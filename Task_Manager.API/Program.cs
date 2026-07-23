@@ -11,7 +11,6 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-
 builder.Services
     .AddAuthentication()
     .AddJwtBearer();
@@ -24,7 +23,9 @@ builder.Services.AddSingleton<TaskDatabase>(sp =>
 
     return new TaskDatabase(dbPath);
 });
-
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<JwtService>();
+builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<ITaskRepository, TaskRepository>();
 builder.Services.AddScoped<TaskService>();
 

@@ -4,13 +4,16 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
-using Task_Manager.Services;
+using Task_Manager.Core.DTO;
+using Task_Manager.Core.Services;
+using Task_Manager.Infrastructure.Services;
 
 namespace Task_Manager.ViewModel
 {
     public partial class LoginViewModel : ObservableObject
     {
-        private readonly AuthService _authService;
+        private readonly AuthApiService _authApi;
+        
         [ObservableProperty]
         [NotifyCanExecuteChangedFor(nameof(LoginCommand))]
         private string email = "";
@@ -21,11 +24,10 @@ namespace Task_Manager.ViewModel
         [NotifyCanExecuteChangedFor(nameof(LoginCommand))]
         private bool isBusy;
 
-        public LoginViewModel(AuthService authService)
+        public LoginViewModel(AuthApiService authApi)
         {
-            _authService = authService;
+            _authApi = authApi;
         }
-
         public bool CanLogin()
         {
             return !IsBusy && !string.IsNullOrEmpty(Email) && !string.IsNullOrEmpty(Password) && Email.Contains("@");
@@ -40,7 +42,11 @@ namespace Task_Manager.ViewModel
             {
                 IsBusy = true;
 
-                var isLoggedIn = await _authService.LoginAsync(Email, Password);
+                var isLoggedIn = await _authApi.Login(new LoginDto
+                {
+                    Email = Email,
+                    Password = Password
+                });
 
                 if (isLoggedIn)
                 {

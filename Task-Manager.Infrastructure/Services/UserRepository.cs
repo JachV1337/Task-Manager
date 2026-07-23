@@ -15,7 +15,7 @@ namespace Task_Manager.Infrastructure.Services
             _db = db;
         }
 
-        public async Task<User?> GetByEmailAsync(string email, CancellationToken ct)
+        public async Task<User?> GetByEmailAsync(string email)
         {
             var user = await _db.GetUsers().FirstOrDefaultAsync(u => u.Email == email);
             if (user is not null)
