@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Task_Manager.Core.Model;
+using Task_Manager.Infrastructure.Services.Entity;
 namespace Task_Manager.Infrastructure.Services
 {
     public class TaskDatabase
@@ -21,7 +22,11 @@ namespace Task_Manager.Infrastructure.Services
 
             _db = new SQLiteAsyncConnection(_databasePath);
 
+            await _db.CreateTableAsync<RoleEntity>();
+            await _db.CreateTableAsync<UserEntity>();
             await _db.CreateTableAsync<TaskEntity>();
+
+            await SeedRoles();
         }
         public Task<TaskEntity?> GetById(int id)
         {
@@ -40,5 +45,27 @@ namespace Task_Manager.Infrastructure.Services
 
         public Task<int> Delete(TaskEntity item)
             => _db.DeleteAsync(item);
+
+        public AsyncTableQuery<UserEntity> GetUsers()
+        {
+            return _db.Table<UserEntity>();
+        }
+        public Task<int> AddUser(UserEntity item)
+            => _db.InsertAsync(item);
+
+        private async Task SeedRoles()
+        {
+            var roles = await _db.Table<RoleEntity>().ToListAsync();
+
+            if (!roles.Any())
+            {
+                await _db.InsertAllAsync(new[]
+                {
+            new RoleEntity { Name = "Admin" },
+            new RoleEntity { Name = "User" }
+            });
+            }
+        }
     }
+
 }

@@ -23,5 +23,8 @@ namespace Task_Manager.Core.Model
         }
         public PriorityEnum priority { get; set; }
         public bool isCompleted { get; set; }
+        public int UserId { get; set; }
+
+        public User User { get; set; }
     }
 }
