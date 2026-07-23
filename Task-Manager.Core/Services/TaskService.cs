@@ -44,6 +44,12 @@ namespace Task_Manager.Core.Services
             if (existing == null)
                 return Result.Fail("Task not found.");
 
+            existing.title = item.title;
+            existing.description = item.description;
+            existing.dueDate = item.dueDate;
+            existing.priority = item.priority;
+            existing.isCompleted = item.isCompleted;
+
             await _repo.Update(existing, userId);
 
             return Result.Ok();
