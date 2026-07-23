@@ -17,11 +17,11 @@ namespace Task_Manager.Infrastructure.Services
             _db = db;
         }
 
-        public async Task<List<TaskItem>> GetAll(CancellationToken token)
+        public async Task<List<TaskItem>> GetAll(CancellationToken token, int userId)
         {
             await _db.Init();
             token.ThrowIfCancellationRequested();
-            var collectionDB = await _db.GetTasks();
+            var collectionDB = await _db.GetTasks(userId);
             var collectionModel = new List<TaskItem>();
             foreach (var item in collectionDB)
             {
@@ -41,7 +41,7 @@ namespace Task_Manager.Infrastructure.Services
         {
             await _db.Init();
             token.ThrowIfCancellationRequested();
-            var allTasks = await _db.GetTasks();
+            var allTasks = await _db.GetTasks(1);
             var collectionDB = new List<TaskEntity>();
             Debug.WriteLine($"Searching for tasks with text: {searchText} and priority: {priority}");
             if (priority == -1)
@@ -71,7 +71,7 @@ namespace Task_Manager.Infrastructure.Services
             return collectionModel;
         }
 
-        public async Task Add(TaskItem item)
+        public async Task Add(TaskItem item, int id)
         {
             await _db.Init();
             var taskMap = new TaskEntity
@@ -81,16 +81,17 @@ namespace Task_Manager.Infrastructure.Services
                 description = item.description,
                 dueDate = item.dueDate,
                 priority = item.priority,
+                userId = id,
                 isCompleted = item.isCompleted
             }; 
             await _db.Add(taskMap);
             item.id = taskMap.id;
         }
-        public async Task<TaskItem?> GetById(int id, CancellationToken token)
+        public async Task<TaskItem?> GetById(int id, CancellationToken token, int userId)
         {
             await _db.Init();
             token.ThrowIfCancellationRequested();
-            var taskEntity = await _db.GetById(id);
+            var taskEntity = await _db.GetById(id, userId);
             if (taskEntity is null)
                 return null;
             return new TaskItem
@@ -104,7 +105,7 @@ namespace Task_Manager.Infrastructure.Services
             };
         }   
 
-        public async Task Update(TaskItem item)
+        public async Task Update(TaskItem item, int userId)
         {
             await _db.Init();
             var taskMap = new TaskEntity
@@ -114,7 +115,8 @@ namespace Task_Manager.Infrastructure.Services
                 description = item.description,
                 dueDate = item.dueDate,
                 priority = item.priority,
-                isCompleted = item.isCompleted
+                isCompleted = item.isCompleted,
+                userId = userId
             };
             await _db.Update(taskMap);
         }

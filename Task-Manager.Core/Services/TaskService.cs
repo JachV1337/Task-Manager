@@ -17,50 +17,53 @@ namespace Task_Manager.Core.Services
             _repo = repo;
             _logger = logger;
         }
-        public async Task<List<TaskItem>> GetAll(CancellationToken token)
+        public async Task<List<TaskItem>> GetAll(CancellationToken token, int userId)
         {
-            return await _repo.GetAll(token);
+            return await _repo.GetAll(token, userId);
         }
-        public async Task<Result> Add(TaskItem item)
+        public async Task<Result> Add(TaskItem item,int id)
         {
             var validation = Validator.Validate(item);
 
             if (!validation.Success)
                 return validation;
 
-            _logger.LogInformation("Adding new task: {Title}", item.title);
-            await _repo.Add(item);
+            await _repo.Add(item,id);
 
             return Result.Ok();
         }
-        public async Task<Result> Update(TaskItem item)
+        public async Task<Result> Update(TaskItem item, int userId)
         {
             var validation = Validator.Validate(item);
 
             if (!validation.Success)
                 return validation;
 
-            var existing = await _repo.GetById(item.id, CancellationToken.None);
+            var existing = await _repo.GetById(item.id, CancellationToken.None, userId);
 
             if (existing == null)
                 return Result.Fail("Task not found.");
 
-            await _repo.Update(item);
+            await _repo.Update(existing, userId);
 
             return Result.Ok();
         }
 
-        public async Task<Result> Delete(TaskItem item)
+        public async Task<Result> Delete(TaskItem item, int userId)
         {
             if (item == null)
                 return Result.Fail("Item not found.");
+            var task = await _repo.GetById(item.id, CancellationToken.None, userId);
 
-            await _repo.Delete(item);
+            if (task == null)
+                return Result.Fail("Task not found.");
+
+            await _repo.Delete(task);
             return Result.Ok();
         }
-        public async Task<TaskItem?> GetById(int id, CancellationToken token)
+        public async Task<TaskItem?> GetById(int id, CancellationToken token, int userId)
         {
-            return await _repo.GetById(id, token);
+            return await _repo.GetById(id, token, userId);
         }
         public async Task<List<TaskItem>> Search(string searchText, string priority, CancellationToken token)
         {

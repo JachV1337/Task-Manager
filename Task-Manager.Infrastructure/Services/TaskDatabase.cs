@@ -28,14 +28,16 @@ namespace Task_Manager.Infrastructure.Services
 
             await SeedRoles();
         }
-        public Task<TaskEntity?> GetById(int id)
+        public Task<TaskEntity?> GetById(int id, int userId)
         {
-            return _db.Table<TaskEntity>()
-                      .FirstOrDefaultAsync(x => x.id == id);
+            return _db.Table<TaskEntity?>()
+                      .FirstOrDefaultAsync(x => x.id == id && x.userId == userId);
         }
 
-        public Task<List<TaskEntity>> GetTasks()
-            => _db.Table<TaskEntity>().ToListAsync();
+        public Task<List<TaskEntity>> GetTasks(int userId)
+    => _db.Table<TaskEntity>()
+          .Where(t => t.userId == userId)
+          .ToListAsync();
 
         public Task<int> Add(TaskEntity item)
             => _db.InsertAsync(item);

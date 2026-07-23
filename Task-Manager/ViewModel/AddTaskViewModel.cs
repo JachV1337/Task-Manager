@@ -43,36 +43,39 @@ namespace Task_Manager.ViewModel
             _taskApiService = taskApiService;
         }
         [RelayCommand(CanExecute = nameof(CanSaveTask))]
-        public async Task SaveTask()
-        {
-            if (IsBusy)
-                return;
-            IsBusy = true;
-            var newTask = new CreateTaskDto
-            {
-                title = TaskTitle,
-                description = TaskDescription,
-                priority = SelectedPriority,
-                dueDate = SelectedDate
-            };
-            var result = await _taskApiService.Add(newTask);
-            if (result.Success)
-            {
-                //WeakReferenceMessenger.Default.Send(new TaskAddedMessage());
-                // Here you would typically call a service to add the task to a database or API
-                // For demonstration purposes, we'll just simulate a delay
-                await Task.Delay(500);
-                // After adding the task, navigate back to the main page
-                await Shell.Current.GoToAsync("..");
-                
-            }
-            else
-            {
-                await Shell.Current.DisplayAlertAsync("Błąd",result.ErrorMessage,"OK");
-                return;
-            }
-            IsBusy = false;
-        }
+         public async Task SaveTask()
+         {
+             if (IsBusy)
+                 return;
+             IsBusy = true;
+             Debug.WriteLine($"[AddTaskViewModel.SaveTask] Adding task: {TaskTitle}");
+             var newTask = new CreateTaskDto
+             {
+                 title = TaskTitle,
+                 description = TaskDescription,
+                 priority = SelectedPriority,
+                 dueDate = SelectedDate
+             };
+             var result = await _taskApiService.Add(newTask);
+             if (result.Success)
+             {
+                 Debug.WriteLine("[AddTaskViewModel.SaveTask] Add successful, sending message");
+                 WeakReferenceMessenger.Default.Send(new TaskAddedMessage());
+                 // Here you would typically call a service to add the task to a database or API
+                 // For demonstration purposes, we'll just simulate a delay
+                 await Task.Delay(500);
+                 // After adding the task, navigate back to the main page
+                 await Shell.Current.GoToAsync("..");
+
+             }
+             else
+             {
+                 Debug.WriteLine($"[AddTaskViewModel.SaveTask] Add failed: {result.ErrorMessage}");
+                 await Shell.Current.DisplayAlertAsync("Błąd",result.ErrorMessage,"OK");
+                 return;
+             }
+             IsBusy = false;
+         }
         public bool CanSaveTask()
         {
             return !string.IsNullOrWhiteSpace(TaskTitle) && TaskTitle.Length > 3 && !IsBusy;

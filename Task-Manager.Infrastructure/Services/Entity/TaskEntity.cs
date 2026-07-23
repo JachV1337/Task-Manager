@@ -12,5 +12,6 @@ public class TaskEntity
     public string description { get; set; }
     public DateTime dueDate { get; set; }
     public TaskItem.PriorityEnum priority { get; set; }
+    public int userId { get; set; }
     public bool isCompleted { get; set; }
 }

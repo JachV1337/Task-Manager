@@ -7,11 +7,11 @@ namespace Task_Manager.Core.Interface
 {
     public interface ITaskRepository
     {
-        Task<List<TaskItem>> GetAll(CancellationToken token);
-        Task Add(TaskItem item);
-        Task Update(TaskItem item);
+        Task<List<TaskItem>> GetAll(CancellationToken token, int userId);
+        Task Add(TaskItem item,int userId);
+        Task Update(TaskItem item, int userId);
         Task Delete(TaskItem item);
-        Task<TaskItem?> GetById(int id, CancellationToken token);
+        Task<TaskItem?> GetById(int id, CancellationToken token, int userId);
         Task<List<TaskItem>> Search(string searchText, int priorityInt, CancellationToken token);
     }
 }

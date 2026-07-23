@@ -2,11 +2,14 @@
 using Task_Manager.Core.DTO;
 using Task_Manager.Core.Model;
 using Task_Manager.Core.Services;
+using Microsoft.AspNetCore.Authorization;
+using System.Diagnostics;
 
 namespace Task_Manager.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class TasksController : ControllerBase
 {
     private readonly TaskService _service;
@@ -16,11 +19,15 @@ public class TasksController : ControllerBase
         _service = service;
     }
 
-
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
-        var tasks = await _service.GetAll(CancellationToken.None);
+        var userId = GetUserId();
+        Debug.WriteLine($"[GetAll] Fetching tasks for UserId={userId}");
+
+        var tasks = await _service.GetAll(CancellationToken.None, userId);
+
+        Debug.WriteLine($"[GetAll] Found {tasks.Count} tasks for UserId={userId}");
 
         return Ok(tasks);
     }
@@ -38,7 +45,7 @@ public class TasksController : ControllerBase
             isCompleted = false
         };
 
-        var result = await _service.Add(item);
+        var result = await _service.Add(item,GetUserId());
 
         if (!result.Success)
         {
@@ -50,7 +57,7 @@ public class TasksController : ControllerBase
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(int id)
     {
-        var task = await _service.GetById(id, CancellationToken.None);
+        var task = await _service.GetById(id, CancellationToken.None, GetUserId());
 
         if (task == null)
         {
@@ -62,20 +69,25 @@ public class TasksController : ControllerBase
     [HttpPut("{id}")]
     public async Task<IActionResult> Put(int id, UpdateTaskDto dto)
     {
-        var task = await _service.GetById(id, CancellationToken.None);
+        var task = await _service.GetById(id, CancellationToken.None, GetUserId());
 
         if (task == null)
         {
             return NotFound();
         }
 
+        Debug.WriteLine($"UPDATE TaskId={id}, UserId={GetUserId()}");
+
+        // ✅ Apply DTO fields to task object before updating
         task.title = dto.title;
         task.description = dto.description;
         task.dueDate = dto.dueDate;
         task.priority = dto.priority;
         task.isCompleted = dto.isCompleted;
 
-        var result = await _service.Update(task);
+        var result = await _service.Update(task, GetUserId());
+
+        Debug.WriteLine($"RESULT={result.Success}");
 
         if (!result.Success)
         {
@@ -87,14 +99,14 @@ public class TasksController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {
-        var task = await _service.GetById(id, CancellationToken.None);
+        var task = await _service.GetById(id, CancellationToken.None, GetUserId());
 
         if (task == null)
         {
             return NotFound();
         }
 
-        var result = await _service.Delete(task);
+        var result = await _service.Delete(task, GetUserId());
 
         if (!result.Success)
         {
@@ -102,5 +114,18 @@ public class TasksController : ControllerBase
         }
 
         return NoContent();
+    }
+    private int GetUserId()
+    {
+        var userIdClaim = User.FindFirst("UserId");
+        if (userIdClaim == null)
+        {
+            Debug.WriteLine("[GetUserId] ERROR: UserId claim not found in token!");
+            throw new InvalidOperationException("UserId claim not found in token");
+        }
+
+        var userId = int.Parse(userIdClaim.Value);
+        Debug.WriteLine($"[GetUserId] Extracted UserId={userId}");
+        return userId;
     }
 }

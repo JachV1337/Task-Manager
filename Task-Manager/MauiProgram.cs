@@ -5,6 +5,7 @@ using Microsoft.Extensions.Logging;
 using Task_Manager.Core.Interface;
 using Task_Manager.Core.Services;
 using Task_Manager.Infrastructure.Services;
+using Task_Manager.Services;
 namespace Task_Manager
 {
     public static class MauiProgram
@@ -29,16 +30,17 @@ namespace Task_Manager
             builder.Services.AddHttpClient<ITaskApiService, TaskApiService>(client =>
             {
                 client.BaseAddress = new Uri("http://localhost:5087");
-            });
+            })
+            .AddHttpMessageHandler<AuthHeaderHandler>();
             builder.Services.AddHttpClient<AuthApiService>(client =>
             {
                 client.BaseAddress = new Uri("http://localhost:5087");
             });
-            builder.Services.AddTransient<ViewModel.MainPageViewModel>();
-            builder.Services.AddTransient<ViewModel.LoginViewModel>();
-            builder.Services.AddTransient<ViewModel.MainPageViewModel>();
-            builder.Services.AddTransient<ViewModel.AddTaskViewModel>();
-            builder.Services.AddTransient<ViewModel.EditTaskViewModel>();
+            builder.Services.AddTransient<AuthHeaderHandler>();
+             builder.Services.AddSingleton<ViewModel.MainPageViewModel>();
+             builder.Services.AddTransient<ViewModel.LoginViewModel>();
+             builder.Services.AddTransient<ViewModel.AddTaskViewModel>();
+             builder.Services.AddTransient<ViewModel.EditTaskViewModel>();
 
             var path = Path.Combine(
                 FileSystem.AppDataDirectory,

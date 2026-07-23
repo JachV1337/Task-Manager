@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Diagnostics;
 using System.Text;
 using Task_Manager.Core.DTO;
 using Task_Manager.Core.Services;
@@ -42,14 +43,18 @@ namespace Task_Manager.ViewModel
             {
                 IsBusy = true;
 
-                var isLoggedIn = await _authApi.Login(new LoginDto
+                var result = await _authApi.Login(new LoginDto
                 {
                     Email = Email,
                     Password = Password
                 });
 
-                if (isLoggedIn)
+                if (result != null)
                 {
+
+                    await SecureStorage.SetAsync(
+                        "auth_token",
+                        result.Token);
                     await Shell.Current.GoToAsync($"/{nameof(MainPage)}");
                 }
             }

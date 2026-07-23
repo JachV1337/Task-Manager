@@ -28,14 +28,14 @@ namespace Task_Manager.ViewModel
         public string selectedPriority = "None";
         private CancellationTokenSource _ctsLoading;
         public MainPageViewModel(ITaskApiService taskApiService)
-        {
-            _taskApiService = taskApiService;
-        
-            /*WeakReferenceMessenger.Default.Register<TaskAddedMessage>(this, async (r, m) =>
-            {
-                await LoadTasks();
-            });*/
-        }
+         {
+             _taskApiService = taskApiService;
+
+             WeakReferenceMessenger.Default.Register<TaskAddedMessage>(this, async (r, m) =>
+             {
+                 await LoadTasks();
+             });
+         }
         [RelayCommand]
         public async Task AddTask()
         {
@@ -43,45 +43,52 @@ namespace Task_Manager.ViewModel
         }
 
         [RelayCommand]
-        public async Task LoadTasks()
-        {
-            _ctsLoading?.Cancel();
+         public async Task LoadTasks()
+         {
+             _ctsLoading?.Cancel();
 
-            _ctsLoading = new CancellationTokenSource();
+             _ctsLoading = new CancellationTokenSource();
 
-            try
-            {
-                IsBusy = true;
+             try
+             {
+                 IsBusy = true;
+                 Debug.WriteLine($"[LoadTasks] Starting - SearchBar: '{SearchBarText}', Priority: '{SelectedPriority}'");
 
-                var tasks = new List<TaskItem>();
+                 var tasks = new List<TaskItem>();
 
-                if (string.IsNullOrWhiteSpace(SearchBarText) && SelectedPriority == "None")
-                {
-                    tasks = await _taskApiService.GetAll();
-                }
-                else
-                {
-                    /*await Task.Delay(500, _ctsLoading.Token); // Debounce delay
-                     tasks = await _taskApiService.Search(SearchBarText, SelectedPriority, _ctsLoading.Token);
-                */}
+                 if (string.IsNullOrWhiteSpace(SearchBarText) && SelectedPriority == "None")
+                 {
+                     Debug.WriteLine("[LoadTasks] Getting all tasks from API");
+                     tasks = await _taskApiService.GetAll();
+                     Debug.WriteLine($"[LoadTasks] Got {tasks.Count} tasks from API");
+                 }
+                 else
+                 {
+                     Debug.WriteLine($"[LoadTasks] Search not implemented - returning empty");
+                 }
 
-                Tasks.Clear();
+                 Tasks.Clear();
 
-                foreach (var task in tasks)
-                {
-                    Tasks.Add(task);
-                }
+                 foreach (var task in tasks)
+                 {
+                     Tasks.Add(task);
+                 }
+                 Debug.WriteLine($"[LoadTasks] Finished - Tasks collection has {Tasks.Count} items");
 
-            }
-            catch (OperationCanceledException)
-            {
-                Console.WriteLine("Pobieranie anulowane");
-            }
-            finally
-            {
-                IsBusy = false;
-            }
-        }
+             }
+             catch (OperationCanceledException)
+             {
+                 Debug.WriteLine("[LoadTasks] Operation canceled");
+             }
+             catch (Exception ex)
+             {
+                 Debug.WriteLine($"[LoadTasks] Exception: {ex.Message}");
+             }
+             finally
+             {
+                 IsBusy = false;
+             }
+         }
 
         partial void OnSearchBarTextChanged(string value)
         {
