@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Net.Security;
 using System.Text;
 using BCrypt.Net;
 using Task_Manager.Core.DTO;
@@ -16,7 +17,6 @@ namespace Task_Manager.Core.Services
             _userRepository = userRepository;
             _jwtService = jwtService;
         }
-        public bool isLoggedIn { get; private set; } = false;
 
         public async Task RegisterAsync(RegisterDto dto)
         {
@@ -60,10 +60,6 @@ namespace Task_Manager.Core.Services
             {
                 Token = token
             };
-        }
-        public void Logout()
-        {
-            isLoggedIn = false;
         }
     }
 }

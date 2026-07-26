@@ -14,6 +14,7 @@ namespace Task_Manager.ViewModel
     public partial class LoginViewModel : ObservableObject
     {
         private readonly AuthApiService _authApi;
+        private readonly ITokenService _tokenService;
         
         [ObservableProperty]
         [NotifyCanExecuteChangedFor(nameof(LoginCommand))]
@@ -25,9 +26,10 @@ namespace Task_Manager.ViewModel
         [NotifyCanExecuteChangedFor(nameof(LoginCommand))]
         private bool isBusy;
 
-        public LoginViewModel(AuthApiService authApi)
+        public LoginViewModel(AuthApiService authApi, ITokenService tokenService)
         {
             _authApi = authApi;
+            _tokenService = tokenService;
         }
         public bool CanLogin()
         {
@@ -52,9 +54,7 @@ namespace Task_Manager.ViewModel
                 if (result != null)
                 {
 
-                    await SecureStorage.SetAsync(
-                        "auth_token",
-                        result.Token);
+                    await _tokenService.SaveAsync(result.Token);
                     await Shell.Current.GoToAsync($"/{nameof(MainPage)}");
                 }
             }

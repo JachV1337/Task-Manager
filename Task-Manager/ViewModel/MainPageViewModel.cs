@@ -16,6 +16,7 @@ namespace Task_Manager.ViewModel
     public partial class MainPageViewModel : ObservableObject
     {
         private readonly ITaskApiService _taskApiService;
+        private readonly ITokenService _tokenService;
         [ObservableProperty]
         ObservableCollection<TaskItem> tasks = new();
         [ObservableProperty]
@@ -27,9 +28,10 @@ namespace Task_Manager.ViewModel
         [ObservableProperty]
         public string selectedPriority = "None";
         private CancellationTokenSource _ctsLoading;
-        public MainPageViewModel(ITaskApiService taskApiService)
+        public MainPageViewModel(ITaskApiService taskApiService, ITokenService tokenService)
          {
              _taskApiService = taskApiService;
+             _tokenService = tokenService;
 
              WeakReferenceMessenger.Default.Register<TaskAddedMessage>(this, async (r, m) =>
              {
@@ -142,11 +144,12 @@ namespace Task_Manager.ViewModel
                 await Shell.Current.DisplayAlertAsync("Błąd", $"Nie udało się pobrać zadania: {ex.Message}", "OK");
             }
         }
-        /*[RelayCommand]
+        [RelayCommand]
         public async Task Logout()
         {
-            _authService.Logout();
-            await Shell.Current.GoToAsync("///LoginPage");
-        }*/
+            _tokenService.Remove();
+
+            await Shell.Current.GoToAsync("//LoginPage");
+        }
     }
 }

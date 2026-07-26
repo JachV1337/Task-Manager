@@ -41,6 +41,7 @@ namespace Task_Manager
              builder.Services.AddTransient<ViewModel.LoginViewModel>();
              builder.Services.AddTransient<ViewModel.AddTaskViewModel>();
              builder.Services.AddTransient<ViewModel.EditTaskViewModel>();
+            builder.Services.AddSingleton<ITokenService, TokenService>();
 
             var path = Path.Combine(
                 FileSystem.AppDataDirectory,
