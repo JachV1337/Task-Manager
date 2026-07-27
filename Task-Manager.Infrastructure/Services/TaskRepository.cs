@@ -37,20 +37,28 @@ namespace Task_Manager.Infrastructure.Services
             }
             return collectionModel;
         }
-        public async Task<List<TaskItem>> Search(string searchText,int priority,CancellationToken token)
+        public async Task<List<TaskItem>> Search(string searchText,int priority,CancellationToken token,int userId)
         {
             await _db.Init();
             token.ThrowIfCancellationRequested();
-            var allTasks = await _db.GetTasks(1);
+            var allTasks = await _db.GetTasks(userId);
             var collectionDB = new List<TaskEntity>();
             Debug.WriteLine($"Searching for tasks with text: {searchText} and priority: {priority}");
-            if (priority == -1)
+            if (priority == -1 && searchText is not null)
             {
-                collectionDB = allTasks.FindAll(t => t.title.Contains(searchText, StringComparison.OrdinalIgnoreCase));
+                collectionDB = allTasks.FindAll(t => t.title.Contains(searchText, StringComparison.OrdinalIgnoreCase) && t.userId == userId);
+            }
+            else if(priority > -1 &&  searchText is not null)
+            {
+                collectionDB = allTasks.FindAll(t => t.title.Contains(searchText, StringComparison.OrdinalIgnoreCase) && t.priority == (PriorityEnum)priority && t.userId == userId);
+            }
+            else if(priority > -1)
+            {
+                collectionDB = allTasks.FindAll(t => t.priority == (PriorityEnum)priority && t.userId == userId);
             }
             else
             {
-                collectionDB = allTasks.FindAll(t => t.title.Contains(searchText, StringComparison.OrdinalIgnoreCase) && t.priority == (PriorityEnum)priority);
+                 collectionDB = allTasks;
             }
             var collectionModel = new List<TaskItem>();
             if (collectionDB is not null)

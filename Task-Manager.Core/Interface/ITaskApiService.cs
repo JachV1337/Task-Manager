@@ -9,7 +9,7 @@ namespace Task_Manager.Core.Interface
 {
     public interface ITaskApiService
     {
-        Task<List<TaskItem>> GetAll();
+        Task<List<TaskItem>> GetAll(string? search,string? priority);
         Task<Result> Add(CreateTaskDto item);
         Task<TaskItem?> GetById(int id);
         Task<Result> Update(UpdateTaskDto item);

@@ -12,6 +12,6 @@ namespace Task_Manager.Core.Interface
         Task Update(TaskItem item, int userId);
         Task Delete(TaskItem item);
         Task<TaskItem?> GetById(int id, CancellationToken token, int userId);
-        Task<List<TaskItem>> Search(string searchText, int priorityInt, CancellationToken token);
+        Task<List<TaskItem>> Search(string searchText, int priorityInt, CancellationToken token,int userId);
     }
 }

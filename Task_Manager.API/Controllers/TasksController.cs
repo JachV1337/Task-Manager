@@ -20,12 +20,21 @@ public class TasksController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetAll()
+    public async Task<IActionResult> GetAll(string? search, string? priority)
     {
+        Debug.WriteLine("TaskControler.GetAll()");
         var userId = GetUserId();
         Debug.WriteLine($"[GetAll] Fetching tasks for UserId={userId}");
-
-        var tasks = await _service.GetAll(CancellationToken.None, userId);
+        List<TaskItem> tasks = new();
+        if (search is not null || !string.IsNullOrWhiteSpace(priority))
+        {
+            tasks = await _service.Search(search, priority, CancellationToken.None, userId);
+        }
+        else
+        {
+            tasks = await _service.GetAll(CancellationToken.None, userId);
+        }
+        
 
         Debug.WriteLine($"[GetAll] Found {tasks.Count} tasks for UserId={userId}");
 

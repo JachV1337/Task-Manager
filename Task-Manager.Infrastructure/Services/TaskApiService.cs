@@ -1,4 +1,5 @@
-﻿using System.Net.Http.Json;
+﻿using System.Diagnostics;
+using System.Net.Http.Json;
 using Task_Manager.Core.Common;
 using Task_Manager.Core.DTO;
 using Task_Manager.Core.Interface;
@@ -16,9 +17,30 @@ public class TaskApiService : ITaskApiService
     }
 
 
-    public async Task<List<TaskItem>> GetAll()
+    public async Task<List<TaskItem>> GetAll(string? search,string? priority)
     {
-        var result = await _client.GetFromJsonAsync<List<TaskItem>>("api/tasks");
+        Debug.WriteLine("TaskApiService.GetAll()");
+        var url = "api/tasks";
+        bool isNotFirst = false;
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            url += $"?search={Uri.EscapeDataString(search)}";
+            isNotFirst = true;
+        }
+        if(!string.IsNullOrWhiteSpace(priority))
+        {
+            if(isNotFirst)
+            {
+                url += "&";
+            }
+            else if(!isNotFirst)
+            {
+                url += "?";
+            }
+            url += $"priority={Uri.EscapeDataString(priority)}";
+        }
+            
+        var result = await _client.GetFromJsonAsync<List<TaskItem>>(url);
 
         return result ?? new List<TaskItem>();
     }

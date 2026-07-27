@@ -71,7 +71,7 @@ namespace Task_Manager.Core.Services
         {
             return await _repo.GetById(id, token, userId);
         }
-        public async Task<List<TaskItem>> Search(string searchText, string priority, CancellationToken token)
+        public async Task<List<TaskItem>> Search(string searchText, string priority, CancellationToken token,int userId)
         {
             int priorityInt;
             switch (priority.ToLower())
@@ -93,7 +93,7 @@ namespace Task_Manager.Core.Services
                     break;
             }
 
-            return await _repo.Search(searchText, priorityInt, token);
+            return await _repo.Search(searchText, priorityInt, token,userId);
         }
     }
 }

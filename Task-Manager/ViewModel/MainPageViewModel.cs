@@ -58,16 +58,12 @@ namespace Task_Manager.ViewModel
 
                  var tasks = new List<TaskItem>();
 
-                 if (string.IsNullOrWhiteSpace(SearchBarText) && SelectedPriority == "None")
-                 {
-                     Debug.WriteLine("[LoadTasks] Getting all tasks from API");
-                     tasks = await _taskApiService.GetAll();
-                     Debug.WriteLine($"[LoadTasks] Got {tasks.Count} tasks from API");
-                 }
-                 else
-                 {
-                     Debug.WriteLine($"[LoadTasks] Search not implemented - returning empty");
-                 }
+                 
+                 Debug.WriteLine("[LoadTasks] Getting all tasks from API");
+                 tasks = await _taskApiService.GetAll(SearchBarText,SelectedPriority);
+                 Debug.WriteLine($"[LoadTasks] Got {tasks.Count} tasks from API");
+                 
+
 
                  Tasks.Clear();
 
