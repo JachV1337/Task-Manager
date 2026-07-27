@@ -43,6 +43,7 @@ namespace Task_Manager
              builder.Services.AddTransient<ViewModel.EditTaskViewModel>();
             builder.Services.AddSingleton<ITokenService, TokenService>();
             builder.Services.AddSingleton<AppShell>();
+            builder.Services.AddSingleton<INavigationService, NavigationService>();
 
             var path = Path.Combine(
                 FileSystem.AppDataDirectory,

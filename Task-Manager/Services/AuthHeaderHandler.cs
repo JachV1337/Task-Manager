@@ -1,24 +1,38 @@
-﻿using System.Net.Http.Headers;
+﻿using System.Net;
+using System.Net.Http.Headers;
 namespace Task_Manager.Services;
 
 public class AuthHeaderHandler : DelegatingHandler
 {
+    private readonly ITokenService _tokenService;
+    private readonly INavigationService _navigationService;
+
+    public AuthHeaderHandler(
+        ITokenService tokenService,
+        INavigationService navigationService)
+    {
+        _tokenService = tokenService;
+        _navigationService = navigationService;
+    }
     protected override async Task<HttpResponseMessage> SendAsync(
         HttpRequestMessage request,
         CancellationToken cancellationToken)
     {
-        var token = await SecureStorage.GetAsync("auth_token");
+        var token = await _tokenService.GetAsync();
 
-        if (!string.IsNullOrEmpty(token))
+        if (!string.IsNullOrWhiteSpace(token))
         {
             request.Headers.Authorization =
-                new AuthenticationHeaderValue(
-                    "Bearer",
-                    token);
+                new AuthenticationHeaderValue("Bearer", token);
         }
 
-        return await base.SendAsync(
-            request,
-            cancellationToken);
+        var response = await base.SendAsync(request, cancellationToken);
+
+        if (response.StatusCode == HttpStatusCode.Unauthorized)
+        {
+            await _navigationService.LogoutAsync();
+        }
+
+        return response;
     }
 }
