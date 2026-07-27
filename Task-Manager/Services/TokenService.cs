@@ -1,4 +1,5 @@
 ﻿using Microsoft.Maui.Storage;
+using System.IdentityModel.Tokens.Jwt;
 
 public class TokenService : ITokenService
 {
@@ -10,4 +11,27 @@ public class TokenService : ITokenService
 
     public void Remove()
         => SecureStorage.Remove("auth_token");
+
+    public async Task<bool> IsLoggedInAsync()
+    {
+        var token = await GetAsync();
+
+        if (string.IsNullOrWhiteSpace(token))
+            return false;
+
+        var handler = new JwtSecurityTokenHandler();
+
+        if (!handler.CanReadToken(token))
+            return false;
+
+        var jwt = handler.ReadJwtToken(token);
+
+        if (jwt.ValidTo <= DateTime.UtcNow)
+        {
+            Remove();
+            return false;
+        }
+
+        return true;
+    }
 }

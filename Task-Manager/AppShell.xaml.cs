@@ -2,24 +2,28 @@
 {
     public partial class AppShell : Shell
     {
-        public AppShell()
+        private readonly ITokenService _tokenService;
+        public AppShell(ITokenService tokenService)
         {
+            _tokenService = tokenService;
             InitializeComponent();
             Routing.RegisterRoute("MainPage", typeof(MainPage));
             Routing.RegisterRoute("AddTaskPage", typeof(AddTaskPage));
             Routing.RegisterRoute("EditTaskPage", typeof(EditTaskPage));
         }
-
         protected override async void OnAppearing()
         {
             base.OnAppearing();
 
-            var token = await SecureStorage.GetAsync("auth_token");
-
-            if (!string.IsNullOrEmpty(token))
+            if (await _tokenService.IsLoggedInAsync())
             {
                 await GoToAsync("//MainPage");
             }
+            else
+            {
+                await GoToAsync("//LoginPage");
+            }
         }
+
     }
 }
