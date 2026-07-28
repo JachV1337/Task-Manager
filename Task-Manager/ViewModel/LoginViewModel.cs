@@ -31,6 +31,14 @@ namespace Task_Manager.ViewModel
             _authApi = authApi;
             _tokenService = tokenService;
         }
+
+        [RelayCommand]
+        public async Task GoToRegisterPage()
+        {
+            if (IsBusy) return;
+            await Shell.Current.GoToAsync($"/{nameof(RegisterPage)}");
+        }
+
         public bool CanLogin()
         {
             return !IsBusy && !string.IsNullOrEmpty(Email) && !string.IsNullOrEmpty(Password) && Email.Contains("@");

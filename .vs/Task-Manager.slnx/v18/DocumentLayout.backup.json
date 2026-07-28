@@ -3,20 +3,32 @@
   "WorkspaceRootPath": "F:\\Apps\\Task-Manager\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{9ACE33A5-3C7F-4CD4-AF7A-ED2789C3E5C1}|Task-Manager.Infrastructure\\Task-Manager.Infrastructure.csproj|f:\\apps\\task-manager\\task-manager.infrastructure\\services\\taskrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9ACE33A5-3C7F-4CD4-AF7A-ED2789C3E5C1}|Task-Manager.Infrastructure\\Task-Manager.Infrastructure.csproj|solutionrelative:task-manager.infrastructure\\services\\taskrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{53111D98-7556-F9C0-173E-58CDFF3AAFB9}|Task-Manager\\Task-Manager.csproj|f:\\apps\\task-manager\\task-manager\\viewmodel\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{53111D98-7556-F9C0-173E-58CDFF3AAFB9}|Task-Manager\\Task-Manager.csproj|solutionrelative:task-manager\\viewmodel\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{09FE47FD-4CDC-4D55-AB40-98E4FDDBB9AE}|Task-Manager.Core\\Task-Manager.Core.csproj|f:\\apps\\task-manager\\task-manager.core\\services\\taskservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09FE47FD-4CDC-4D55-AB40-98E4FDDBB9AE}|Task-Manager.Core\\Task-Manager.Core.csproj|solutionrelative:task-manager.core\\services\\taskservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{53111D98-7556-F9C0-173E-58CDFF3AAFB9}|Task-Manager\\Task-Manager.csproj|f:\\apps\\task-manager\\task-manager\\appshell.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{53111D98-7556-F9C0-173E-58CDFF3AAFB9}|Task-Manager\\Task-Manager.csproj|solutionrelative:task-manager\\appshell.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{02F4D653-305D-4858-B4AA-49E9C4D43A49}|Task_Manager.API\\Task_Manager.API.csproj|f:\\apps\\task-manager\\task_manager.api\\controllers\\taskscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{02F4D653-305D-4858-B4AA-49E9C4D43A49}|Task_Manager.API\\Task_Manager.API.csproj|solutionrelative:task_manager.api\\controllers\\taskscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{53111D98-7556-F9C0-173E-58CDFF3AAFB9}|Task-Manager\\Task-Manager.csproj|f:\\apps\\task-manager\\task-manager\\appshell.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{53111D98-7556-F9C0-173E-58CDFF3AAFB9}|Task-Manager\\Task-Manager.csproj|solutionrelative:task-manager\\appshell.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9ACE33A5-3C7F-4CD4-AF7A-ED2789C3E5C1}|Task-Manager.Infrastructure\\Task-Manager.Infrastructure.csproj|f:\\apps\\task-manager\\task-manager.infrastructure\\services\\taskapiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9ACE33A5-3C7F-4CD4-AF7A-ED2789C3E5C1}|Task-Manager.Infrastructure\\Task-Manager.Infrastructure.csproj|solutionrelative:task-manager.infrastructure\\services\\taskapiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{53111D98-7556-F9C0-173E-58CDFF3AAFB9}|Task-Manager\\Task-Manager.csproj|f:\\apps\\task-manager\\task-manager\\registerpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{53111D98-7556-F9C0-173E-58CDFF3AAFB9}|Task-Manager\\Task-Manager.csproj|solutionrelative:task-manager\\registerpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{53111D98-7556-F9C0-173E-58CDFF3AAFB9}|Task-Manager\\Task-Manager.csproj|f:\\apps\\task-manager\\task-manager\\loginpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{53111D98-7556-F9C0-173E-58CDFF3AAFB9}|Task-Manager\\Task-Manager.csproj|solutionrelative:task-manager\\loginpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{53111D98-7556-F9C0-173E-58CDFF3AAFB9}|Task-Manager\\Task-Manager.csproj|f:\\apps\\task-manager\\task-manager\\viewmodel\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{53111D98-7556-F9C0-173E-58CDFF3AAFB9}|Task-Manager\\Task-Manager.csproj|solutionrelative:task-manager\\viewmodel\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9ACE33A5-3C7F-4CD4-AF7A-ED2789C3E5C1}|Task-Manager.Infrastructure\\Task-Manager.Infrastructure.csproj|f:\\apps\\task-manager\\task-manager.infrastructure\\services\\authapiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9ACE33A5-3C7F-4CD4-AF7A-ED2789C3E5C1}|Task-Manager.Infrastructure\\Task-Manager.Infrastructure.csproj|solutionrelative:task-manager.infrastructure\\services\\authapiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{53111D98-7556-F9C0-173E-58CDFF3AAFB9}|Task-Manager\\Task-Manager.csproj|f:\\apps\\task-manager\\task-manager\\viewmodel\\mainpageviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -30,71 +42,110 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "MainPageViewModel.cs",
-              "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager\\ViewModel\\MainPageViewModel.cs",
-              "RelativeDocumentMoniker": "Task-Manager\\ViewModel\\MainPageViewModel.cs",
-              "ToolTip": "F:\\Apps\\Task-Manager\\Task-Manager\\ViewModel\\MainPageViewModel.cs",
-              "RelativeToolTip": "Task-Manager\\ViewModel\\MainPageViewModel.cs",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAswD4AAABFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-27T18:19:32.435Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "TaskApiService.cs",
-              "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager.Infrastructure\\Services\\TaskApiService.cs",
-              "RelativeDocumentMoniker": "Task-Manager.Infrastructure\\Services\\TaskApiService.cs",
-              "ToolTip": "F:\\Apps\\Task-Manager\\Task-Manager.Infrastructure\\Services\\TaskApiService.cs",
-              "RelativeToolTip": "Task-Manager.Infrastructure\\Services\\TaskApiService.cs",
-              "ViewState": "AgIAAA0AAAAAAAAAAAAAAB0AAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-21T15:15:27.117Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "TasksController.cs",
-              "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task_Manager.API\\Controllers\\TasksController.cs",
-              "RelativeDocumentMoniker": "Task_Manager.API\\Controllers\\TasksController.cs",
-              "ToolTip": "F:\\Apps\\Task-Manager\\Task_Manager.API\\Controllers\\TasksController.cs",
-              "RelativeToolTip": "Task_Manager.API\\Controllers\\TasksController.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAAYwBwAAAAeAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-09T16:11:12.674Z",
+              "Title": "AppShell.xaml",
+              "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager\\AppShell.xaml",
+              "RelativeDocumentMoniker": "Task-Manager\\AppShell.xaml",
+              "ToolTip": "F:\\Apps\\Task-Manager\\Task-Manager\\AppShell.xaml",
+              "RelativeToolTip": "Task-Manager\\AppShell.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-07-28T13:21:14.03Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "TaskService.cs",
-              "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager.Core\\Services\\TaskService.cs",
-              "RelativeDocumentMoniker": "Task-Manager.Core\\Services\\TaskService.cs",
-              "ToolTip": "F:\\Apps\\Task-Manager\\Task-Manager.Core\\Services\\TaskService.cs",
-              "RelativeToolTip": "Task-Manager.Core\\Services\\TaskService.cs",
-              "ViewState": "AgIAAEIAAAAAAAAAAAAiwEwAAAAMAAAAAAAAAA==",
+              "Title": "AppShell.xaml.cs",
+              "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager\\AppShell.xaml.cs",
+              "RelativeDocumentMoniker": "Task-Manager\\AppShell.xaml.cs",
+              "ToolTip": "F:\\Apps\\Task-Manager\\Task-Manager\\AppShell.xaml.cs",
+              "RelativeToolTip": "Task-Manager\\AppShell.xaml.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAhwBgAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-09T14:03:33.638Z",
+              "WhenOpened": "2026-07-28T13:20:43.557Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "LoginViewModel.cs",
+              "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager\\ViewModel\\LoginViewModel.cs",
+              "RelativeDocumentMoniker": "Task-Manager\\ViewModel\\LoginViewModel.cs",
+              "ToolTip": "F:\\Apps\\Task-Manager\\Task-Manager\\ViewModel\\LoginViewModel.cs",
+              "RelativeToolTip": "Task-Manager\\ViewModel\\LoginViewModel.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAACYAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-28T13:20:00.057Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "LoginPage.xaml",
+              "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager\\LoginPage.xaml",
+              "RelativeDocumentMoniker": "Task-Manager\\LoginPage.xaml",
+              "ToolTip": "F:\\Apps\\Task-Manager\\Task-Manager\\LoginPage.xaml",
+              "RelativeToolTip": "Task-Manager\\LoginPage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-07-28T13:19:21.793Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MainPageViewModel.cs",
+              "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager\\ViewModel\\MainPageViewModel.cs",
+              "RelativeDocumentMoniker": "Task-Manager\\ViewModel\\MainPageViewModel.cs",
+              "ToolTip": "F:\\Apps\\Task-Manager\\Task-Manager\\ViewModel\\MainPageViewModel.cs",
+              "RelativeToolTip": "Task-Manager\\ViewModel\\MainPageViewModel.cs",
+              "ViewState": "AgIAAIEAAAAAAAAAAAAhwJMAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-28T13:15:47.092Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AuthApiService.cs",
+              "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager.Infrastructure\\Services\\AuthApiService.cs",
+              "RelativeDocumentMoniker": "Task-Manager.Infrastructure\\Services\\AuthApiService.cs",
+              "ToolTip": "F:\\Apps\\Task-Manager\\Task-Manager.Infrastructure\\Services\\AuthApiService.cs",
+              "RelativeToolTip": "Task-Manager.Infrastructure\\Services\\AuthApiService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-28T12:31:31.175Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "TaskRepository.cs",
-              "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager.Infrastructure\\Services\\TaskRepository.cs",
-              "RelativeDocumentMoniker": "Task-Manager.Infrastructure\\Services\\TaskRepository.cs",
-              "ToolTip": "F:\\Apps\\Task-Manager\\Task-Manager.Infrastructure\\Services\\TaskRepository.cs",
-              "RelativeToolTip": "Task-Manager.Infrastructure\\Services\\TaskRepository.cs",
-              "ViewState": "AgIAACUAAAAAAAAAAAAgwDYAAAAhAAAAAAAAAA==",
+              "Title": "RegisterViewModel.cs",
+              "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager\\ViewModel\\RegisterViewModel.cs",
+              "RelativeDocumentMoniker": "Task-Manager\\ViewModel\\RegisterViewModel.cs",
+              "ToolTip": "F:\\Apps\\Task-Manager\\Task-Manager\\ViewModel\\RegisterViewModel.cs",
+              "RelativeToolTip": "Task-Manager\\ViewModel\\RegisterViewModel.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAQwCkAAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-09T18:29:35.191Z",
+              "WhenOpened": "2026-07-28T12:20:53.674Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "RegisterPage.xaml",
+              "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager\\RegisterPage.xaml",
+              "RelativeDocumentMoniker": "Task-Manager\\RegisterPage.xaml",
+              "ToolTip": "F:\\Apps\\Task-Manager\\Task-Manager\\RegisterPage.xaml",
+              "RelativeToolTip": "Task-Manager\\RegisterPage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-07-28T12:04:23.859Z",
               "EditorCaption": ""
             }
           ]

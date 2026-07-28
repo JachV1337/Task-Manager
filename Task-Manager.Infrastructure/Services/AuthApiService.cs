@@ -22,7 +22,6 @@ public class AuthApiService
         return response.IsSuccessStatusCode;
     }
 
-
     public async Task<LoginResponseDto?> Login(LoginDto dto)
     {
         var response = await _client.PostAsJsonAsync(

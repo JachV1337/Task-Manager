@@ -7,6 +7,7 @@
         {
             _tokenService = tokenService;
             InitializeComponent();
+            Routing.RegisterRoute("RegisterPage", typeof(RegisterPage));
             Routing.RegisterRoute("MainPage", typeof(MainPage));
             Routing.RegisterRoute("AddTaskPage", typeof(AddTaskPage));
             Routing.RegisterRoute("EditTaskPage", typeof(EditTaskPage));
