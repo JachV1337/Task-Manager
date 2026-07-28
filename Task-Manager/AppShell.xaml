@@ -7,6 +7,7 @@
     Title="Task_Manager">
 
     <ShellContent
-        Route="LoginPage"
-        ContentTemplate="{DataTemplate local:LoginPage}" />
+        Route="MainPage"
+        ContentTemplate="{DataTemplate local:MainPage}" />
+
 </Shell>

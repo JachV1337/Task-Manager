@@ -145,7 +145,7 @@ namespace Task_Manager.ViewModel
         {
             _tokenService.Remove();
 
-            await Shell.Current.GoToAsync("//LoginPage");
+            Application.Current.Windows[0].Page = new AppShell();
         }
     }
 }

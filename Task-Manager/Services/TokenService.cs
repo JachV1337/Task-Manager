@@ -19,19 +19,32 @@ public class TokenService : ITokenService
         if (string.IsNullOrWhiteSpace(token))
             return false;
 
+
         var handler = new JwtSecurityTokenHandler();
 
         if (!handler.CanReadToken(token))
-            return false;
-
-        var jwt = handler.ReadJwtToken(token);
-
-        if (jwt.ValidTo <= DateTime.UtcNow)
         {
             Remove();
             return false;
         }
 
-        return true;
+
+        try
+        {
+            var jwt = handler.ReadJwtToken(token);
+
+            if (jwt.ValidTo <= DateTime.UtcNow)
+            {
+                Remove();
+                return false;
+            }
+
+            return true;
+        }
+        catch
+        {
+            Remove();
+            return false;
+        }
     }
 }

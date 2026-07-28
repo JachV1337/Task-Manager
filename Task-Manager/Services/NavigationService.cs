@@ -1,4 +1,6 @@
-﻿public class NavigationService : INavigationService
+﻿using Task_Manager;
+
+public class NavigationService : INavigationService
 {
     private readonly ITokenService _tokenService;
 
@@ -13,7 +15,7 @@
 
         await MainThread.InvokeOnMainThreadAsync(async () =>
         {
-            await Shell.Current.GoToAsync("//LoginPage");
+            Application.Current.Windows[0].Page = new AuthShell();
         });
     }
 }

@@ -39,7 +39,7 @@ namespace Task_Manager.ViewModel
         public async Task GoToLoginPage()
         {
             if (IsBusy) return;
-            await Shell.Current.GoToAsync("//LoginPage)");
+            await Shell.Current.GoToAsync($"///{nameof(LoginPage)}");
         }
 
         [RelayCommand(CanExecute =(nameof(CanRegister)))]

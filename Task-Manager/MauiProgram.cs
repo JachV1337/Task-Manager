@@ -44,6 +44,7 @@ namespace Task_Manager
             builder.Services.AddTransient<ViewModel.RegisterViewModel>();
             builder.Services.AddSingleton<ITokenService, TokenService>();
             builder.Services.AddSingleton<AppShell>();
+            builder.Services.AddSingleton<AuthShell>();
             builder.Services.AddSingleton<INavigationService, NavigationService>();
 
             var path = Path.Combine(

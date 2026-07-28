@@ -63,7 +63,7 @@ namespace Task_Manager.ViewModel
                 {
 
                     await _tokenService.SaveAsync(result.Token);
-                    await Shell.Current.GoToAsync($"/{nameof(MainPage)}");
+                    Application.Current.Windows[0].Page = new AppShell();
                 }
             }
             finally
