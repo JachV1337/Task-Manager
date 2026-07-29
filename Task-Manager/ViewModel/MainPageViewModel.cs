@@ -17,6 +17,8 @@ namespace Task_Manager.ViewModel
     {
         private readonly ITaskApiService _taskApiService;
         private readonly ITokenService _tokenService;
+        private readonly ISessionService _sessionService;
+
         [ObservableProperty]
         ObservableCollection<TaskItem> tasks = new();
         [ObservableProperty]
@@ -28,10 +30,11 @@ namespace Task_Manager.ViewModel
         [ObservableProperty]
         public string selectedPriority = "None";
         private CancellationTokenSource _ctsLoading;
-        public MainPageViewModel(ITaskApiService taskApiService, ITokenService tokenService)
+        public MainPageViewModel(ITaskApiService taskApiService, ITokenService tokenService,ISessionService sessionService)
          {
              _taskApiService = taskApiService;
              _tokenService = tokenService;
+            _sessionService = sessionService;
 
              WeakReferenceMessenger.Default.Register<TaskAddedMessage>(this, async (r, m) =>
              {
@@ -143,9 +146,7 @@ namespace Task_Manager.ViewModel
         [RelayCommand]
         public async Task Logout()
         {
-            _tokenService.Remove();
-
-            Application.Current.Windows[0].Page = new AppShell();
+            await _sessionService.LogoutAsync();
         }
     }
 }

@@ -3,19 +3,19 @@
 public class NavigationService : INavigationService
 {
     private readonly ITokenService _tokenService;
+    private readonly ISessionService _sessionService;
 
-    public NavigationService(ITokenService tokenService)
+    public NavigationService(ITokenService tokenService,ISessionService sessionService)
     {
         _tokenService = tokenService;
+        _sessionService = sessionService;
     }
 
     public async Task LogoutAsync()
     {
-        _tokenService.Remove();
-
         await MainThread.InvokeOnMainThreadAsync(async () =>
         {
-            Application.Current.Windows[0].Page = new AuthShell();
+            await _sessionService.LogoutAsync();   
         });
     }
 }

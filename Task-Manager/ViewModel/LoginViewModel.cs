@@ -15,6 +15,7 @@ namespace Task_Manager.ViewModel
     {
         private readonly AuthApiService _authApi;
         private readonly ITokenService _tokenService;
+        private readonly ISessionService _sessionService;
         
         [ObservableProperty]
         [NotifyCanExecuteChangedFor(nameof(LoginCommand))]
@@ -26,10 +27,11 @@ namespace Task_Manager.ViewModel
         [NotifyCanExecuteChangedFor(nameof(LoginCommand))]
         private bool isBusy;
 
-        public LoginViewModel(AuthApiService authApi, ITokenService tokenService)
+        public LoginViewModel(AuthApiService authApi, ITokenService tokenService,ISessionService sessionService)
         {
             _authApi = authApi;
             _tokenService = tokenService;
+            _sessionService = sessionService;
         }
 
         [RelayCommand]
@@ -61,9 +63,7 @@ namespace Task_Manager.ViewModel
 
                 if (result != null)
                 {
-
-                    await _tokenService.SaveAsync(result.Token);
-                    Application.Current.Windows[0].Page = new AppShell();
+                    await _sessionService.LoginAsync(result.Token);
                 }
             }
             finally

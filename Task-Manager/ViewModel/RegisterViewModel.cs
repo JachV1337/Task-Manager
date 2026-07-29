@@ -13,6 +13,7 @@ namespace Task_Manager.ViewModel
     {
         private readonly AuthApiService _authApiService;
         private readonly ITokenService _tokenService;
+        private readonly ISessionService _sessionService;
         [ObservableProperty]
         [NotifyCanExecuteChangedFor(nameof(RegisterCommand))]
         private string email = "";
@@ -30,10 +31,11 @@ namespace Task_Manager.ViewModel
         [ObservableProperty]
         private bool isBusy = false;
 
-        public RegisterViewModel(AuthApiService authApiService, ITokenService tokenService)
+        public RegisterViewModel(AuthApiService authApiService, ITokenService tokenService, ISessionService sessionService)
         {
             _authApiService = authApiService;
             _tokenService = tokenService;
+            _sessionService = sessionService;
         }
         [RelayCommand]
         public async Task GoToLoginPage()
@@ -69,8 +71,7 @@ namespace Task_Manager.ViewModel
                     var responseLogin = await _authApiService.Login(loginDto);
                     if (responseLogin != null)
                     {
-                        await _tokenService.SaveAsync(responseLogin.Token);
-                        await Shell.Current.GoToAsync($"/{nameof(MainPage)}");
+                        await _sessionService.LoginAsync(responseLogin.Token);
                     }
                 }
             }
