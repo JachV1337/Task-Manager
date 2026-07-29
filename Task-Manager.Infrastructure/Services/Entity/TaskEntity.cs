@@ -1,17 +1,22 @@
-﻿using SQLite;
-using Task_Manager.Core.Model;
+﻿using Task_Manager.Core.Model;
+
+namespace Task_Manager.Infrastructure.Services.Entity;
 
 public class TaskEntity
 {
-    [PrimaryKey]
-    [AutoIncrement]
-    public int id { get; set; }
+    public int Id { get; set; }
 
-    public string title { get; set; }
+    public string Title { get; set; }
 
-    public string description { get; set; }
-    public DateTime dueDate { get; set; }
-    public TaskItem.PriorityEnum priority { get; set; }
-    public int userId { get; set; }
-    public bool isCompleted { get; set; }
+    public string Description { get; set; }
+
+    public DateTime DueDate { get; set; }
+
+    public TaskItem.PriorityEnum Priority { get; set; }
+
+    public int UserId { get; set; }
+
+    public bool IsCompleted { get; set; }
+
+    public UserEntity User { get; set; }
 }

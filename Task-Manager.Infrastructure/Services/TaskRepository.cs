@@ -1,149 +1,175 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.VisualBasic;
 using System.Diagnostics;
-using System.Text;
 using Task_Manager.Core.Interface;
 using Task_Manager.Core.Model;
+using Task_Manager.Infrastructure.Data;
+using Task_Manager.Infrastructure.Services.Entity;
 using static Task_Manager.Core.Model.TaskItem;
 
-namespace Task_Manager.Infrastructure.Services
+namespace Task_Manager.Infrastructure.Services;
+
+public class TaskRepository : ITaskRepository
 {
-    public class TaskRepository : ITaskRepository
+    private readonly AppDbContext _db;
+
+    public TaskRepository(AppDbContext db)
     {
-        private readonly TaskDatabase _db;
+        _db = db;
+    }
 
-        public TaskRepository(TaskDatabase db)
-        {
-            _db = db;
-        }
 
-        public async Task<List<TaskItem>> GetAll(CancellationToken token, int userId)
-        {
-            await _db.Init();
-            token.ThrowIfCancellationRequested();
-            var collectionDB = await _db.GetTasks(userId);
-            var collectionModel = new List<TaskItem>();
-            foreach (var item in collectionDB)
-            {
-                collectionModel.Add(new TaskItem
-                {
-                    id = item.id,
-                    title = item.title,
-                    description = item.description,
-                    dueDate = item.dueDate,
-                    priority = item.priority,
-                    isCompleted = item.isCompleted
-                });
-            }
-            return collectionModel;
-        }
-        public async Task<List<TaskItem>> Search(string searchText,int priority,CancellationToken token,int userId)
-        {
-            await _db.Init();
-            token.ThrowIfCancellationRequested();
-            var allTasks = await _db.GetTasks(userId);
-            var collectionDB = new List<TaskEntity>();
-            Debug.WriteLine($"Searching for tasks with text: {searchText} and priority: {priority}");
-            if (priority == -1 && searchText is not null)
-            {
-                collectionDB = allTasks.FindAll(t => t.title.Contains(searchText, StringComparison.OrdinalIgnoreCase) && t.userId == userId);
-            }
-            else if(priority > -1 &&  searchText is not null)
-            {
-                collectionDB = allTasks.FindAll(t => t.title.Contains(searchText, StringComparison.OrdinalIgnoreCase) && t.priority == (PriorityEnum)priority && t.userId == userId);
-            }
-            else if(priority > -1)
-            {
-                collectionDB = allTasks.FindAll(t => t.priority == (PriorityEnum)priority && t.userId == userId);
-            }
-            else
-            {
-                 collectionDB = allTasks;
-            }
-            var collectionModel = new List<TaskItem>();
-            if (collectionDB is not null)
-            {
-                foreach (var item in collectionDB)
-                {
-                    collectionModel.Add(new TaskItem
-                    {
-                        id = item.id,
-                        title = item.title,
-                        description = item.description,
-                        dueDate = item.dueDate,
-                        priority = item.priority,
-                        isCompleted = item.isCompleted
-                    });
-                }
-            }
-            return collectionModel;
-        }
+    public async Task<List<TaskItem>> GetAll(CancellationToken token, int userId)
+    {
+        token.ThrowIfCancellationRequested();
 
-        public async Task Add(TaskItem item, int id)
-        {
-            await _db.Init();
-            var taskMap = new TaskEntity
-            {
-                id = item.id,
-                title = item.title,
-                description = item.description,
-                dueDate = item.dueDate,
-                priority = item.priority,
-                userId = id,
-                isCompleted = item.isCompleted
-            }; 
-            await _db.Add(taskMap);
-            item.id = taskMap.id;
-        }
-        public async Task<TaskItem?> GetById(int id, CancellationToken token, int userId)
-        {
-            await _db.Init();
-            token.ThrowIfCancellationRequested();
-            var taskEntity = await _db.GetById(id, userId);
-            if (taskEntity is null)
-                return null;
-            return new TaskItem
-            {
-                id = taskEntity.id,
-                title = taskEntity.title,
-                description = taskEntity.description,
-                dueDate = taskEntity.dueDate,
-                priority = taskEntity.priority,
-                isCompleted = taskEntity.isCompleted
-            };
-        }   
+        var tasks = await _db.Tasks
+            .Where(t => t.UserId == userId)
+            .ToListAsync(token);
 
-        public async Task Update(TaskItem item, int userId)
+        return tasks.Select(item => new TaskItem
         {
-            await _db.Init();
-            var taskMap = new TaskEntity
-            {
-                id = item.id,
-                title = item.title,
-                description = item.description,
-                dueDate = item.dueDate,
-                priority = item.priority,
-                isCompleted = item.isCompleted,
-                userId = userId
-            };
-            await _db.Update(taskMap);
-        }
+            id = item.Id,
+            title = item.Title,
+            description = item.Description,
+            dueDate = item.DueDate,
+            priority = item.Priority,
+            isCompleted = item.IsCompleted
+        }).ToList();
+    }
 
-        public async Task Delete(TaskItem item)
+
+    public async Task<List<TaskItem>> Search(
+        string searchText,
+        int priority,
+        CancellationToken token,
+        int userId)
+    {
+        token.ThrowIfCancellationRequested();
+
+        var query = _db.Tasks
+            .Where(t => t.UserId == userId);
+
+
+        if (!string.IsNullOrWhiteSpace(searchText))
         {
-            await _db.Init();
-            var taskMap = new TaskEntity
-            {
-                id = item.id,
-                title = item.title,
-                description = item.description,
-                dueDate = item.dueDate,
-                priority = item.priority,
-                isCompleted = item.isCompleted
-            };
-            await _db.Delete(taskMap);
+            query = query.Where(t =>
+                t.Title.Contains(searchText));
         }
 
 
+        if (priority > -1)
+        {
+            query = query.Where(t =>
+                t.Priority == (PriorityEnum)priority);
+        }
+
+
+        var tasks = await query.ToListAsync(token);
+
+
+        return tasks.Select(item => new TaskItem
+        {
+            id = item.Id,
+            title = item.Title,
+            description = item.Description,
+            dueDate = item.DueDate,
+            priority = item.Priority,
+            isCompleted = item.IsCompleted
+        }).ToList();
+    }
+
+
+    public async Task Add(TaskItem item, int userId)
+    {
+        var taskEntity = new TaskEntity
+        {
+            Title = item.title,
+            Description = item.description,
+            DueDate = DateTime.SpecifyKind(item.dueDate, DateTimeKind.Utc),
+            Priority = item.priority,
+            UserId = userId,
+            IsCompleted = item.isCompleted
+        };
+
+
+        await _db.Tasks.AddAsync(taskEntity);
+        await _db.SaveChangesAsync();
+
+
+        item.id = taskEntity.Id;
+    }
+
+
+    public async Task<TaskItem?> GetById(
+        int id,
+        CancellationToken token,
+        int userId)
+    {
+        token.ThrowIfCancellationRequested();
+
+
+        var taskEntity = await _db.Tasks
+            .FirstOrDefaultAsync(t =>
+                t.Id == id &&
+                t.UserId == userId,
+                token);
+
+
+        if (taskEntity == null)
+            return null;
+
+
+        return new TaskItem
+        {
+            id = taskEntity.Id,
+            title = taskEntity.Title,
+            description = taskEntity.Description,
+            dueDate = taskEntity.DueDate,
+            priority = taskEntity.Priority,
+            isCompleted = taskEntity.IsCompleted
+        };
+    }
+
+
+    public async Task Update(TaskItem item, int userId)
+    {
+        var taskEntity = await _db.Tasks
+            .FirstOrDefaultAsync(t =>
+                t.Id == item.id &&
+                t.UserId == userId);
+
+
+        if (taskEntity == null)
+            return;
+
+
+        taskEntity.Title = item.title;
+        taskEntity.Description = item.description;
+        taskEntity.DueDate = DateTime.SpecifyKind(item.dueDate, DateTimeKind.Utc);
+        taskEntity.Priority = item.priority;
+        taskEntity.IsCompleted = item.isCompleted;
+
+
+        _db.Tasks.Update(taskEntity);
+
+        await _db.SaveChangesAsync();
+    }
+
+
+    public async Task Delete(TaskItem item)
+    {
+        var taskEntity = await _db.Tasks
+            .FirstOrDefaultAsync(t =>
+                t.Id == item.id);
+
+
+        if (taskEntity == null)
+            return;
+
+
+        _db.Tasks.Remove(taskEntity);
+
+        await _db.SaveChangesAsync();
     }
 }

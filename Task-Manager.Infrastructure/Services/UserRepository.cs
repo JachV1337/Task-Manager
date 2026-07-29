@@ -1,33 +1,45 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Microsoft.EntityFrameworkCore;
 using Task_Manager.Core.Interface;
 using Task_Manager.Core.Model;
+using Task_Manager.Infrastructure.Data;
 using Task_Manager.Infrastructure.Services.Entity;
 
 namespace Task_Manager.Infrastructure.Services
 {
     public class UserRepository : IUserRepository
     {
-        private readonly TaskDatabase _db;
-        public UserRepository(TaskDatabase db) 
+        private readonly AppDbContext _context;
+
+        public UserRepository(AppDbContext context)
         {
-            _db = db;
+            _context = context;
         }
+
 
         public async Task<User?> GetByEmailAsync(string email)
         {
-            var user = await _db.GetUsers().FirstOrDefaultAsync(u => u.Email == email);
-            if (user is not null)
-            {
-                return MapToModel(user);
-            }
-            return null;
+            var entity = await _context.Users
+                .FirstOrDefaultAsync(x => x.Email == email);
+
+
+            if (entity == null)
+                return null;
+
+
+            return MapToModel(entity);
         }
+
+
         public async Task AddAsync(User user, CancellationToken ct)
         {
-            await _db.AddUser(MapToEntity(user));
+            var entity = MapToEntity(user);
+
+            await _context.Users.AddAsync(entity, ct);
+
+            await _context.SaveChangesAsync(ct);
         }
+
+
         private User MapToModel(UserEntity entity)
         {
             return new User
@@ -41,11 +53,12 @@ namespace Task_Manager.Infrastructure.Services
                 UpdatedAt = entity.UpdatedAt
             };
         }
+
+
         private UserEntity MapToEntity(User user)
         {
             return new UserEntity
             {
-                Id = user.Id,
                 Name = user.Name,
                 Email = user.Email,
                 PasswordHash = user.PasswordHash,

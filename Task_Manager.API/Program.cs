@@ -1,14 +1,19 @@
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using Task_Manager.API.Middleware;
 using Task_Manager.Core.Interface;
 using Task_Manager.Core.Services;
+using Task_Manager.Infrastructure.Data;
 using Task_Manager.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-
+builder.Services.AddDbContext<AppDbContext>(options =>
+{
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"));
+});
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddEndpointsApiExplorer();
@@ -34,29 +39,16 @@ builder.Services
             };
     });
 
-builder.Services.AddSingleton<TaskDatabase>(sp =>
-{
-    var dbPath = Path.Combine(
-        Directory.GetCurrentDirectory(),
-        "tasks.db");
 
-    return new TaskDatabase(dbPath);
-});
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<JwtService>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<ITaskRepository, TaskRepository>();
 builder.Services.AddScoped<TaskService>();
 
+
 var app = builder.Build();
 
-using (var scope = app.Services.CreateScope())
-{
-    var database = scope.ServiceProvider
-        .GetRequiredService<TaskDatabase>();
-
-    await database.Init();
-}
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {

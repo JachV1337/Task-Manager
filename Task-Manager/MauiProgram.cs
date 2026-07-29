@@ -48,12 +48,12 @@ namespace Task_Manager
             builder.Services.AddSingleton<AuthShell>();
             builder.Services.AddSingleton<INavigationService, NavigationService>();
 
-            var path = Path.Combine(
+            /*var path = Path.Combine(
                 FileSystem.AppDataDirectory,
                 "tasks.db");
 
             builder.Services.AddSingleton<TaskDatabase>(
-                new TaskDatabase(path));
+                new TaskDatabase(path));*/
 
             builder.Services.AddSingleton<ITaskRepository, TaskRepository>();
             builder.Services.AddSingleton<TaskService>();

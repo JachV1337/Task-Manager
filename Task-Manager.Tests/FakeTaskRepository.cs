@@ -1,59 +1,75 @@
-﻿using Task_Manager.Core.Interface;
+﻿using Task_Manager.Core.Common;
+using Task_Manager.Core.Interface;
 using Task_Manager.Core.Model;
 
 namespace Task_Manager.Tests;
 
-public class FakeTaskRepository : ITaskRepository
+public class FakeTaskRepository
 {
-    public List<TaskItem> Tasks { get; set; } = new();
+    private readonly List<TaskItem> _tasks = new();
 
-
-    public Task Add(TaskItem item)
+    public Task<List<TaskItem>> GetAll(
+        CancellationToken token,
+        int userId)
     {
-        Tasks.Add(item);
+        return Task.FromResult(
+            _tasks.Where(t => t.UserId == userId).ToList()
+        );
+    }
+
+
+    public Task<TaskItem?> GetById(
+        int id,
+        CancellationToken token,
+        int userId)
+    {
+        var task = _tasks.FirstOrDefault(
+            x => x.id == id && x.UserId == userId);
+
+        return Task.FromResult(task);
+    }
+
+
+    public Task Add(
+        TaskItem task,
+        int userId)
+    {
+        task.UserId = userId;
+        _tasks.Add(task);
 
         return Task.CompletedTask;
     }
 
 
-    public Task<List<TaskItem>> GetAll(CancellationToken token)
+    public Task Update(
+        TaskItem task,
+        int userId)
     {
-        return Task.FromResult(Tasks);
-    }
-
-
-    public Task Update(TaskItem item)
-    {
-        var existing = Tasks.FirstOrDefault(x => x.id == item.id);
+        var existing = _tasks.FirstOrDefault(
+            x => x.id == task.id &&
+                 x.UserId == userId);
 
         if (existing != null)
         {
-            existing.title = item.title;
-            existing.description = item.description;
-            existing.priority = item.priority;
-            existing.dueDate = item.dueDate;
+            existing.title = task.title;
+            existing.description = task.description;
         }
 
         return Task.CompletedTask;
     }
-    public Task<TaskItem?> GetById(int id, CancellationToken token)
-    {
-        var item = Tasks.FirstOrDefault(x => x.id == id);
-        return Task.FromResult(item);
-    }
 
 
-    public Task Delete(TaskItem item)
+    public Task<List<TaskItem>> Search(
+        string searchText,
+        int userId,
+        CancellationToken token,
+        int dummy = 0)
     {
-        Tasks.Remove(item);
-
-        return Task.CompletedTask;
-    }
-    public Task<List<TaskItem>> Search(string searchText, int priorityInt, CancellationToken token)
-    {
-        var result = Tasks
-        .FindAll(x => x.title.Contains(searchText, StringComparison.OrdinalIgnoreCase))
-        .ToList();
+        var result = _tasks
+            .Where(x =>
+                x.UserId == userId &&
+                x.title.Contains(searchText))
+            .ToList();
 
         return Task.FromResult(result);
     }
