@@ -6,9 +6,9 @@ public class TaskEntity
 {
     public int Id { get; set; }
 
-    public string Title { get; set; }
+    public string Title { get; set; } = "";
 
-    public string Description { get; set; }
+    public string Description { get; set; } = "";
 
     public DateTime DueDate { get; set; }
 
@@ -18,5 +18,5 @@ public class TaskEntity
 
     public bool IsCompleted { get; set; }
 
-    public UserEntity User { get; set; }
+    public UserEntity User { get; set; } = null!;
 }

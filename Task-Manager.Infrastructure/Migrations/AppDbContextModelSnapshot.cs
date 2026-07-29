@@ -54,7 +54,7 @@ namespace Task_Manager.Infrastructure.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Tasks");
+                    b.ToTable("Tasks", (string)null);
                 });
 
             modelBuilder.Entity("Task_Manager.Infrastructure.Services.Entity.UserEntity", b =>
@@ -91,7 +91,7 @@ namespace Task_Manager.Infrastructure.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("Task_Manager.Infrastructure.Services.Entity.TaskEntity", b =>

@@ -9,7 +9,7 @@
             <Label Text="" Grid.Column="0" VerticalOptions="Center" />
 
             <!-- Ten element powędruje na samą prawą krawędź ekranu -->
-            <Button Text="Login" Command="{Binding GoToRegisterPageCommand}" WidthRequest="200" Grid.Column="1" />
+            <Button Text="Register" Command="{Binding GoToRegisterPageCommand}" WidthRequest="200" Grid.Column="1" />
         </Grid>
         <Label
             HorizontalOptions="Center"
