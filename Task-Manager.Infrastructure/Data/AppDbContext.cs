@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Task_Manager.Infrastructure.Services.Entity;
+using Task_Manager.Infrastructure.Entity;
 
 namespace Task_Manager.Infrastructure.Data;
 
@@ -12,6 +12,7 @@ public class AppDbContext : DbContext
 
     public DbSet<TaskEntity> Tasks { get; set; }
     public DbSet<UserEntity> Users { get; set; }
+    public DbSet<RoleEntity> Roles { get; set; }
 
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -19,23 +20,7 @@ public class AppDbContext : DbContext
         base.OnModelCreating(modelBuilder);
 
 
-        modelBuilder.Entity<UserEntity>()
-            .HasKey(x => x.Id);
-
-
-        modelBuilder.Entity<TaskEntity>()
-            .HasKey(x => x.Id);
-
-
-        modelBuilder.Entity<UserEntity>()
-            .HasIndex(x => x.Email)
-            .IsUnique();
-
-
-        modelBuilder.Entity<TaskEntity>()
-            .HasOne(t => t.User)
-            .WithMany(u => u.Tasks)
-            .HasForeignKey(t => t.UserId)
-            .OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.ApplyConfigurationsFromAssembly(
+        typeof(AppDbContext).Assembly);
     }
 }

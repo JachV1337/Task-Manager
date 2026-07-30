@@ -4,7 +4,7 @@ using System.Diagnostics;
 using Task_Manager.Core.Interface;
 using Task_Manager.Core.Model;
 using Task_Manager.Infrastructure.Data;
-using Task_Manager.Infrastructure.Services.Entity;
+using Task_Manager.Infrastructure.Entity;
 using static Task_Manager.Core.Model.TaskItem;
 
 namespace Task_Manager.Infrastructure.Services;
@@ -82,15 +82,7 @@ public class TaskRepository : ITaskRepository
 
     public async Task Add(TaskItem item, int userId)
     {
-        var taskEntity = new TaskEntity
-        {
-            Title = item.title,
-            Description = item.description,
-            DueDate = DateTime.SpecifyKind(item.dueDate, DateTimeKind.Utc),
-            Priority = item.priority,
-            UserId = userId,
-            IsCompleted = item.isCompleted
-        };
+        var taskEntity = ConvertToEntity(item,userId);
 
 
         await _db.Tasks.AddAsync(taskEntity);
@@ -120,15 +112,7 @@ public class TaskRepository : ITaskRepository
             return null;
 
 
-        return new TaskItem
-        {
-            id = taskEntity.Id,
-            title = taskEntity.Title,
-            description = taskEntity.Description,
-            dueDate = taskEntity.DueDate,
-            priority = taskEntity.Priority,
-            isCompleted = taskEntity.IsCompleted
-        };
+        return ConvertToItem(taskEntity);
     }
 
 
@@ -171,5 +155,34 @@ public class TaskRepository : ITaskRepository
         _db.Tasks.Remove(taskEntity);
 
         await _db.SaveChangesAsync();
+    }
+
+    public TaskItem ConvertToItem(TaskEntity taskEntity)
+    {
+        var item  = new TaskItem 
+        { 
+            id = taskEntity.Id,
+            title = taskEntity.Title,
+            dueDate = taskEntity.DueDate = DateTime.SpecifyKind(taskEntity.DueDate, DateTimeKind.Local),
+            priority = taskEntity.Priority,
+            isCompleted = taskEntity.IsCompleted,
+            UserId = taskEntity.UserId
+        };
+
+        return item;
+    }
+    public TaskEntity ConvertToEntity(TaskItem taskItem,int userId)
+    {
+        var entity = new TaskEntity
+        {
+            Id = taskItem.id,
+            Title = taskItem.title,
+            Description = taskItem.description,
+            DueDate = taskItem.dueDate = DateTime.SpecifyKind(taskItem.dueDate, DateTimeKind.Utc),
+            Priority = taskItem.priority,
+            IsCompleted = taskItem.isCompleted,
+            UserId = userId
+        };
+        return entity;
     }
 }

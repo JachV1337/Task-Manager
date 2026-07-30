@@ -10,9 +10,9 @@ namespace Task_Manager.Core.Model
         [Required(ErrorMessage = "Title is required.")]
         [MinLength(3, ErrorMessage = "Title must be at least 3 characters long.")]
         [MaxLength(100, ErrorMessage = "Title cannot exceed 100 characters.")]
-        public string title { get; set; }
+        public string title { get; set; } = "";
 
-        public string description { get; set; }
+        public string description { get; set; } = "";
 
         public DateTime dueDate { get; set; }
         public enum PriorityEnum

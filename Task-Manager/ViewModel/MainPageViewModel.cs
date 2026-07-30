@@ -29,7 +29,7 @@ namespace Task_Manager.ViewModel
         public String[] Priorities { get; } = { "None", "Low", "Medium", "High" };
         [ObservableProperty]
         public string selectedPriority = "None";
-        private CancellationTokenSource _ctsLoading;
+        private CancellationTokenSource? _ctsLoading;
         public MainPageViewModel(ITaskApiService taskApiService, ITokenService tokenService,ISessionService sessionService)
          {
              _taskApiService = taskApiService;

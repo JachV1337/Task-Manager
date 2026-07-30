@@ -1,5 +1,4 @@
-﻿
-namespace Task_Manager.Infrastructure.Services.Entity
+﻿namespace Task_Manager.Infrastructure.Entity
 {
         public class UserEntity
         {
@@ -11,6 +10,7 @@ namespace Task_Manager.Infrastructure.Services.Entity
 
         public string PasswordHash { get; set; } = "";
         public int RoleId { get; set; }
+        public RoleEntity Role { get; set; } = null!;
 
         public DateTime CreatedAt { get; set; }
 

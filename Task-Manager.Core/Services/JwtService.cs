@@ -31,7 +31,9 @@ public class JwtService
 
             new Claim(
                 "RoleId",
-                user.RoleId.ToString())
+                user.RoleId.ToString()),
+            new Claim
+                (ClaimTypes.Role, user.RoleName)
         };
 
 

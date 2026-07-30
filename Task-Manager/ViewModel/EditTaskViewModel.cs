@@ -16,10 +16,9 @@ namespace Task_Manager.ViewModel
     {
         private readonly ITaskApiService _taskApiService;
 
-        private UpdateTaskDto originalTask;
 
         [ObservableProperty]
-        private UpdateTaskDto taskNew;
+        private UpdateTaskDto? taskNew;
 
         public Array Priorities => Enum.GetValues(typeof(PriorityEnum));
 
@@ -49,21 +48,23 @@ namespace Task_Manager.ViewModel
         [RelayCommand]
          public async Task Save()
          {
-             Debug.WriteLine($"[EditTaskViewModel.Save] Saving task: {TaskNew.title} (id: {TaskNew.id})");
-             var result = await _taskApiService.Update(TaskNew);
-             if (result.Success)
-             {
-                 Debug.WriteLine("[EditTaskViewModel.Save] Update successful, sending message");
-                 WeakReferenceMessenger.Default.Send(new TaskAddedMessage());
-                 await Shell.Current.GoToAsync("..");
-             }
-             else
-             {
-                 Debug.WriteLine($"[EditTaskViewModel.Save] Update failed: {result.ErrorMessage}");
-                 await Shell.Current.DisplayAlertAsync("Błąd", result.ErrorMessage, "OK");
-                 return;
-             }
-
+            if (TaskNew is not null)
+            {
+                Debug.WriteLine($"[EditTaskViewModel.Save] Saving task: {TaskNew.title} (id: {TaskNew.id})");
+                var result = await _taskApiService.Update(TaskNew);
+                if (result.Success)
+                {
+                    Debug.WriteLine("[EditTaskViewModel.Save] Update successful, sending message");
+                    WeakReferenceMessenger.Default.Send(new TaskAddedMessage());
+                    await Shell.Current.GoToAsync("..");
+                }
+                else
+                {
+                    Debug.WriteLine($"[EditTaskViewModel.Save] Update failed: {result.ErrorMessage}");
+                    await Shell.Current.DisplayAlertAsync("Błąd", result.ErrorMessage, "OK");
+                    return;
+                }
+            }
 
          }
     }

@@ -1,6 +1,6 @@
 ﻿using Task_Manager.Core.Model;
 
-namespace Task_Manager.Infrastructure.Services.Entity;
+namespace Task_Manager.Infrastructure.Entity;
 
 public class TaskEntity
 {

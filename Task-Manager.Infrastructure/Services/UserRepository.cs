@@ -2,7 +2,7 @@
 using Task_Manager.Core.Interface;
 using Task_Manager.Core.Model;
 using Task_Manager.Infrastructure.Data;
-using Task_Manager.Infrastructure.Services.Entity;
+using Task_Manager.Infrastructure.Entity;
 
 namespace Task_Manager.Infrastructure.Services
 {
@@ -19,6 +19,7 @@ namespace Task_Manager.Infrastructure.Services
         public async Task<User?> GetByEmailAsync(string email)
         {
             var entity = await _context.Users
+                .Include(x => x.Role)
                 .FirstOrDefaultAsync(x => x.Email == email);
 
 
@@ -49,6 +50,7 @@ namespace Task_Manager.Infrastructure.Services
                 Email = entity.Email,
                 PasswordHash = entity.PasswordHash,
                 RoleId = entity.RoleId,
+                RoleName = entity.Role.Name,
                 CreatedAt = entity.CreatedAt,
                 UpdatedAt = entity.UpdatedAt
             };
