@@ -29,12 +29,12 @@ namespace Task_Manager
             builder.Services.AddSingleton<IUserRepository, UserRepository>();
             builder.Services.AddHttpClient<ITaskApiService, TaskApiService>(client =>
             {
-                client.BaseAddress = new Uri("http://localhost:5087");
+                client.BaseAddress = new Uri("https://task-manager-kw91.onrender.com/");
             })
             .AddHttpMessageHandler<AuthHeaderHandler>();
             builder.Services.AddHttpClient<AuthApiService>(client =>
             {
-                client.BaseAddress = new Uri("http://localhost:5087");
+                client.BaseAddress = new Uri("https://task-manager-kw91.onrender.com/");
             });
             builder.Services.AddTransient<AuthHeaderHandler>();
              builder.Services.AddSingleton<ViewModel.MainPageViewModel>();
