@@ -10,38 +10,37 @@ using Task_Manager.Infrastructure.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+var connectionString =
+    builder.Configuration.GetConnectionString("DefaultConnection");
+
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        "Database connection string is missing.");
+}
+
+try
+{
+    var csb =
+        new Npgsql.NpgsqlConnectionStringBuilder(connectionString);
+
+    Console.WriteLine(
+        $"[DB] Host=[{csb.Host}] " +
+        $"Port={csb.Port} " +
+        $"Database={csb.Database} " +
+        $"User={csb.Username}");
+}
+catch (Exception ex)
+{
+    Console.WriteLine(
+        $"[DB] Connection string ERROR: {ex.Message}");
+
+    throw;
+}
+
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
-    var connectionString =
-        builder.Configuration.GetConnectionString("DefaultConnection");
-
-    if (string.IsNullOrWhiteSpace(connectionString))
-    {
-        Console.WriteLine("[DB] Connection string is EMPTY.");
-    }
-    else
-    {
-        try
-        {
-            var csb =
-                new Npgsql.NpgsqlConnectionStringBuilder(connectionString);
-
-            Console.WriteLine(
-                $"[DB] Host=[{csb.Host}] " +
-                $"Port={csb.Port} " +
-                $"Database={csb.Database} " +
-                $"User={csb.Username}");
-
-            options.UseNpgsql(connectionString);
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(
-                $"[DB] Connection string ERROR: {ex.Message}");
-
-            throw;
-        }
-    }
+    options.UseNpgsql(connectionString);
 });
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -93,6 +92,6 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-
+app.MapGet("/health", () => Results.Ok("OK"));
 
 app.Run();
