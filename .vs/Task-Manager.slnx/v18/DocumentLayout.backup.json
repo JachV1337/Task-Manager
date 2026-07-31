@@ -46,8 +46,7 @@
               "RelativeToolTip": "Task-Manager\\AddTaskPage.xaml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-07-30T17:03:56.277Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-30T17:03:56.277Z"
             },
             {
               "$type": "Document",
@@ -72,8 +71,7 @@
               "RelativeToolTip": "Task-Manager.Core\\Interface\\ITaskApiService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-30T16:23:50.921Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-30T16:23:50.921Z"
             },
             {
               "$type": "Document",
@@ -85,8 +83,7 @@
               "RelativeToolTip": "Task-Manager\\ViewModel\\MainPageViewModel.cs",
               "ViewState": "AgIAAAkAAAAAAAAAAAAAAEEAAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-30T16:23:20.782Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-30T16:23:20.782Z"
             },
             {
               "$type": "Document",
@@ -98,8 +95,7 @@
               "RelativeToolTip": "Task-Manager.Infrastructure\\Services\\TaskRepository.cs",
               "ViewState": "AgIAAEEAAAAAAAAAAAAwwB4AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-30T16:39:49.511Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-30T16:39:49.511Z"
             },
             {
               "$type": "Document",
@@ -111,8 +107,7 @@
               "RelativeToolTip": "Task-Manager.Core\\Services\\TaskService.cs",
               "ViewState": "AgIAAA4AAAAAAAAAAAAQwBUAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-30T13:01:30.286Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-30T13:01:30.286Z"
             }
           ]
         }
