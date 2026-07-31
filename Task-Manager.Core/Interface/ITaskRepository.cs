@@ -7,7 +7,7 @@ namespace Task_Manager.Core.Interface
 {
     public interface ITaskRepository
     {
-        Task<List<TaskItem>> GetAll(CancellationToken token, int userId);
+        Task<List<TaskItem>> GetAll(int userId, CancellationToken token);
         Task Add(TaskItem item,int userId);
         Task Update(TaskItem item, int userId);
         Task Delete(TaskItem item);

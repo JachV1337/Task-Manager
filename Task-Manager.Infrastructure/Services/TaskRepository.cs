@@ -19,7 +19,7 @@ public class TaskRepository : ITaskRepository
     }
 
 
-    public async Task<List<TaskItem>> GetAll(CancellationToken token, int userId)
+    public async Task<List<TaskItem>> GetAll(int userId,CancellationToken token)
     {
         token.ThrowIfCancellationRequested();
 

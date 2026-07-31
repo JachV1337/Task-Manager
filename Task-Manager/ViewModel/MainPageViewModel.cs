@@ -51,19 +51,22 @@ namespace Task_Manager.ViewModel
          public async Task LoadTasks()
          {
              _ctsLoading?.Cancel();
+            _ctsLoading?.Dispose();
 
-             _ctsLoading = new CancellationTokenSource();
+            _ctsLoading = new CancellationTokenSource();
 
-             try
+
+            try
              {
                  IsBusy = true;
                  Debug.WriteLine($"[LoadTasks] Starting - SearchBar: '{SearchBarText}', Priority: '{SelectedPriority}'");
 
                  var tasks = new List<TaskItem>();
 
-                 
+                 await Task.Delay(500, _ctsLoading.Token);
+
                  Debug.WriteLine("[LoadTasks] Getting all tasks from API");
-                 tasks = await _taskApiService.GetAll(SearchBarText,SelectedPriority);
+                 tasks = await _taskApiService.GetAll(SearchBarText,SelectedPriority,_ctsLoading.Token);
                  Debug.WriteLine($"[LoadTasks] Got {tasks.Count} tasks from API");
                  
 

@@ -3,29 +3,37 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Task_Manager.RegisterPage"
              Title="RegisterPage">
-    <VerticalStackLayout Spacing="20">
-        <Grid ColumnDefinitions="*, Auto">
-            <Label Text="" Grid.Column="0" VerticalOptions="Center" />
+    <Grid>
+        <VerticalStackLayout Spacing="20">
+        <Label HorizontalOptions="Center" Text="Name:"/>
+        <Entry Placeholder="Nathan..." Text="{Binding Name}" WidthRequest="400"/>
 
-            <!-- Ten element powędruje na samą prawą krawędź ekranu -->
-            <Button Text="Login" Command="{Binding GoToLoginPageCommand}" WidthRequest="200" Grid.Column="1" />
-        </Grid>
+        <Label HorizontalOptions="Center" Text="E-mail:"/>
+        <Entry Placeholder="gmail@gmail.com" Text="{Binding Email}" WidthRequest="400"/>
 
-        <Label Text="Name:"/>
-        <Entry Placeholder="Nathan..." Text="{Binding Name}"/>
+        <Label HorizontalOptions="Center" Text="Password:"/>
+        <Entry IsPassword="True" Text="{Binding Password}" WidthRequest="400"/>
 
-        <Label Text="E-mail:"/>
-        <Entry Placeholder="gmail@gmail.com" Text="{Binding Email}"/>
+        <Label HorizontalOptions="Center" Text="Repeat password:"/>
+        <Entry IsPassword="True" Text="{Binding PasswordRepeat}" WidthRequest="400"/>
 
-        <Label Text="Password:"/>
-        <Entry IsPassword="True" Text="{Binding Password}"/>
-
-        <Label Text="Repeat password:"/>
-        <Entry IsPassword="True" Text="{Binding PasswordRepeat}"/>
-
-        <Label Text="{Binding ErrorMessage}"/>
+        <Label HorizontalOptions="Center" Text="{Binding ErrorMessage}"/>
 
         <Button Text="Register"
-                Command="{Binding RegisterCommand}"/>
+                Command="{Binding RegisterCommand}" WidthRequest="400"/>
+
+        <Label Margin="0,20,0,10" HorizontalOptions="Center" Text="You have account?"></Label>
+        <Button Text="Login" Command="{Binding GoToLoginPageCommand}" WidthRequest="200"/>
     </VerticalStackLayout>
+    <Grid
+    IsVisible="{Binding IsBusy}"
+    BackgroundColor="#80000000"
+    InputTransparent="False">
+
+        <ActivityIndicator
+        IsRunning="{Binding IsBusy}"
+        Color="{StaticResource PrimaryColor}"/>
+
+    </Grid>
+    </Grid>
 </ContentPage>

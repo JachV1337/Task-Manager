@@ -3,14 +3,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Task_Manager.EditTaskPage"
              Title="EditTaskPage">
-    <VerticalStackLayout>
-        <Entry Placeholder="Task title" Text="{Binding TaskNew.title}"/>
-        <Entry Placeholder="Task description" Text="{Binding TaskNew.description}"/>
-        <DatePicker Date="{Binding TaskNew.dueDate}"/>
+    <VerticalStackLayout Spacing="20">
+        <Entry Placeholder="Task title" Text="{Binding Title}"/>
+        <Entry Placeholder="Task description" Text="{Binding Description}"/>
+        <DatePicker Date="{Binding DueDate}"/>
         <Picker Title="Priority"
                 ItemsSource="{Binding Priorities}"
-                SelectedItem="{Binding TaskNew.priority}"/>
-        <Switch IsToggled="{Binding TaskNew.isCompleted}"/>
+                SelectedItem="{Binding Priority}"/>
+        <Switch IsToggled="{Binding IsCompleted}"/>
         <Button
             Text="Save"
             Command="{Binding SaveCommand}"/>

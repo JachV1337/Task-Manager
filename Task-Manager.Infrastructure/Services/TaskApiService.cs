@@ -17,9 +17,9 @@ public class TaskApiService : ITaskApiService
     }
 
 
-    public async Task<List<TaskItem>> GetAll(string? search,string? priority)
+    public async Task<List<TaskItem>> GetAll(string? search,string? priority,CancellationToken token)
     {
-        Debug.WriteLine("TaskApiService.GetAll()");
+
         var url = "api/tasks";
         bool isNotFirst = false;
         if (!string.IsNullOrWhiteSpace(search))
@@ -40,7 +40,7 @@ public class TaskApiService : ITaskApiService
             url += $"priority={Uri.EscapeDataString(priority)}";
         }
             
-        var result = await _client.GetFromJsonAsync<List<TaskItem>>(url);
+        var result = await _client.GetFromJsonAsync<List<TaskItem>>(url,token);
 
         return result ?? new List<TaskItem>();
     }

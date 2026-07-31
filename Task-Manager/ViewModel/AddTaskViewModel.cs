@@ -60,9 +60,6 @@ namespace Task_Manager.ViewModel
              {
                  Debug.WriteLine("[AddTaskViewModel.SaveTask] Add successful, sending message");
                  WeakReferenceMessenger.Default.Send(new TaskAddedMessage());
-                 // Here you would typically call a service to add the task to a database or API
-                 // For demonstration purposes, we'll just simulate a delay
-                 await Task.Delay(500);
                  // After adding the task, navigate back to the main page
                  await Shell.Current.GoToAsync("..");
 

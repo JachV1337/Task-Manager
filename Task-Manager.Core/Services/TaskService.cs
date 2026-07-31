@@ -19,7 +19,7 @@ namespace Task_Manager.Core.Services
         }
         public async Task<List<TaskItem>> GetAll(CancellationToken token, int userId)
         {
-            return await _repo.GetAll(token, userId);
+            return await _repo.GetAll(userId,token);
         }
         public async Task<Result> Add(TaskItem item,int id)
         {
