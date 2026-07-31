@@ -12,7 +12,36 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"));
+    var connectionString =
+        builder.Configuration.GetConnectionString("DefaultConnection");
+
+    if (string.IsNullOrWhiteSpace(connectionString))
+    {
+        Console.WriteLine("[DB] Connection string is EMPTY.");
+    }
+    else
+    {
+        try
+        {
+            var csb =
+                new Npgsql.NpgsqlConnectionStringBuilder(connectionString);
+
+            Console.WriteLine(
+                $"[DB] Host=[{csb.Host}] " +
+                $"Port={csb.Port} " +
+                $"Database={csb.Database} " +
+                $"User={csb.Username}");
+
+            options.UseNpgsql(connectionString);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(
+                $"[DB] Connection string ERROR: {ex.Message}");
+
+            throw;
+        }
+    }
 });
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -64,6 +93,6 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-app.MapGet("/health", () => Results.Ok("OK"));
+
 
 app.Run();

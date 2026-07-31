@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "F:\\Apps\\Task-Manager\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{02F4D653-305D-4858-B4AA-49E9C4D43A49}|Task_Manager.API\\Task_Manager.API.csproj|f:\\apps\\task-manager\\task_manager.api\\middleware\\exceptionmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{02F4D653-305D-4858-B4AA-49E9C4D43A49}|Task_Manager.API\\Task_Manager.API.csproj|solutionrelative:task_manager.api\\middleware\\exceptionmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{9ACE33A5-3C7F-4CD4-AF7A-ED2789C3E5C1}|Task-Manager.Infrastructure\\Task-Manager.Infrastructure.csproj|f:\\apps\\task-manager\\task-manager.infrastructure\\services\\authapiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9ACE33A5-3C7F-4CD4-AF7A-ED2789C3E5C1}|Task-Manager.Infrastructure\\Task-Manager.Infrastructure.csproj|solutionrelative:task-manager.infrastructure\\services\\authapiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -51,6 +55,19 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "ExceptionMiddleware.cs",
+              "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task_Manager.API\\Middleware\\ExceptionMiddleware.cs",
+              "RelativeDocumentMoniker": "Task_Manager.API\\Middleware\\ExceptionMiddleware.cs",
+              "ToolTip": "F:\\Apps\\Task-Manager\\Task_Manager.API\\Middleware\\ExceptionMiddleware.cs",
+              "RelativeToolTip": "Task_Manager.API\\Middleware\\ExceptionMiddleware.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABgAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-31T13:35:30.889Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "AuthApiService.cs",
               "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager.Infrastructure\\Services\\AuthApiService.cs",
               "RelativeDocumentMoniker": "Task-Manager.Infrastructure\\Services\\AuthApiService.cs",
@@ -63,7 +80,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "MauiProgram.cs",
               "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager\\MauiProgram.cs",
               "RelativeDocumentMoniker": "Task-Manager\\MauiProgram.cs",
@@ -76,7 +93,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "Program.cs",
               "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task_Manager.API\\Program.cs",
               "RelativeDocumentMoniker": "Task_Manager.API\\Program.cs",
@@ -89,7 +106,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "AddTaskPage.xaml",
               "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager\\AddTaskPage.xaml",
               "RelativeDocumentMoniker": "Task-Manager\\AddTaskPage.xaml",
@@ -101,7 +118,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "EditTaskPage.xaml",
               "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager\\EditTaskPage.xaml",
               "RelativeDocumentMoniker": "Task-Manager\\EditTaskPage.xaml",
@@ -114,7 +131,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "ITaskApiService.cs",
               "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager.Core\\Interface\\ITaskApiService.cs",
               "RelativeDocumentMoniker": "Task-Manager.Core\\Interface\\ITaskApiService.cs",
@@ -126,7 +143,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "MainPageViewModel.cs",
               "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager\\ViewModel\\MainPageViewModel.cs",
               "RelativeDocumentMoniker": "Task-Manager\\ViewModel\\MainPageViewModel.cs",
@@ -138,7 +155,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "TaskRepository.cs",
               "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager.Infrastructure\\Services\\TaskRepository.cs",
               "RelativeDocumentMoniker": "Task-Manager.Infrastructure\\Services\\TaskRepository.cs",
@@ -150,7 +167,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "TaskService.cs",
               "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager.Core\\Services\\TaskService.cs",
               "RelativeDocumentMoniker": "Task-Manager.Core\\Services\\TaskService.cs",
