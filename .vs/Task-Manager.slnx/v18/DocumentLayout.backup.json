@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "F:\\Apps\\Task-Manager\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{02F4D653-305D-4858-B4AA-49E9C4D43A49}|Task_Manager.API\\Task_Manager.API.csproj|f:\\apps\\task-manager\\task_manager.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{02F4D653-305D-4858-B4AA-49E9C4D43A49}|Task_Manager.API\\Task_Manager.API.csproj|solutionrelative:task_manager.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{02F4D653-305D-4858-B4AA-49E9C4D43A49}|Task_Manager.API\\Task_Manager.API.csproj|f:\\apps\\task-manager\\task_manager.api\\middleware\\exceptionmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{02F4D653-305D-4858-B4AA-49E9C4D43A49}|Task_Manager.API\\Task_Manager.API.csproj|solutionrelative:task_manager.api\\middleware\\exceptionmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -13,10 +17,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{53111D98-7556-F9C0-173E-58CDFF3AAFB9}|Task-Manager\\Task-Manager.csproj|f:\\apps\\task-manager\\task-manager\\mauiprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{53111D98-7556-F9C0-173E-58CDFF3AAFB9}|Task-Manager\\Task-Manager.csproj|solutionrelative:task-manager\\mauiprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{02F4D653-305D-4858-B4AA-49E9C4D43A49}|Task_Manager.API\\Task_Manager.API.csproj|f:\\apps\\task-manager\\task_manager.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{02F4D653-305D-4858-B4AA-49E9C4D43A49}|Task_Manager.API\\Task_Manager.API.csproj|solutionrelative:task_manager.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{53111D98-7556-F9C0-173E-58CDFF3AAFB9}|Task-Manager\\Task-Manager.csproj|f:\\apps\\task-manager\\task-manager\\edittaskpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
@@ -50,11 +50,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "ExceptionMiddleware.cs",
               "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task_Manager.API\\Middleware\\ExceptionMiddleware.cs",
               "RelativeDocumentMoniker": "Task_Manager.API\\Middleware\\ExceptionMiddleware.cs",
@@ -67,7 +67,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "AuthApiService.cs",
               "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager.Infrastructure\\Services\\AuthApiService.cs",
               "RelativeDocumentMoniker": "Task-Manager.Infrastructure\\Services\\AuthApiService.cs",
@@ -80,7 +80,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "MauiProgram.cs",
               "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager\\MauiProgram.cs",
               "RelativeDocumentMoniker": "Task-Manager\\MauiProgram.cs",
@@ -93,13 +93,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 0,
               "Title": "Program.cs",
               "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task_Manager.API\\Program.cs",
               "RelativeDocumentMoniker": "Task_Manager.API\\Program.cs",
               "ToolTip": "F:\\Apps\\Task-Manager\\Task_Manager.API\\Program.cs",
               "RelativeToolTip": "Task_Manager.API\\Program.cs",
-              "ViewState": "AgIAACQAAAAAAAAAAAAAAEIAAAAuAAAAAAAAAA==",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAAABIAAAAyAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-31T13:06:51.485Z",
               "EditorCaption": ""

@@ -19,25 +19,6 @@ if (string.IsNullOrWhiteSpace(connectionString))
         "Database connection string is missing.");
 }
 
-try
-{
-    var csb =
-        new Npgsql.NpgsqlConnectionStringBuilder(connectionString);
-
-    Console.WriteLine(
-        $"[DB] Host=[{csb.Host}] " +
-        $"Port={csb.Port} " +
-        $"Database={csb.Database} " +
-        $"User={csb.Username}");
-}
-catch (Exception ex)
-{
-    Console.WriteLine(
-        $"[DB] Connection string ERROR: {ex.Message}");
-
-    throw;
-}
-
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
     options.UseNpgsql(connectionString);
