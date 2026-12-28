@@ -1,6 +1,8 @@
 <Solution>
   <Project Path="Task-Manager.Core/Task-Manager.Core.csproj" Id="09fe47fd-4cdc-4d55-ab40-98e4fddbb9ae" />
   <Project Path="Task-Manager.Infrastructure/Task-Manager.Infrastructure.csproj" Id="9ace33a5-3c7f-4cd4-af7a-ed2789c3e5c1" />
-  <Project Path="Task-Manager/Task-Manager.csproj" />
+  <Project Path="Task-Manager/Task-Manager.csproj">
+    <Deploy />
+  </Project>
   <Project Path="Task_Manager.API/Task_Manager.API.csproj" Id="02f4d653-305d-4858-b4aa-49e9c4d43a49" />
 </Solution>
