@@ -1,11 +1,13 @@
 ﻿using Task_Manager.Core.Model;
 using Task_Manager.Core.Services;
 using Microsoft.Extensions.Logging.Abstractions;
+using Task_Manager.Core.Interface;
 
 namespace Task_Manager.Tests;
 
 public class TaskServiceTests
 {
+    const int userId = 0;
     [Fact]
     public async Task AddTask_Should_Add_Task_When_Data_Is_Valid()
     {
@@ -24,7 +26,7 @@ public class TaskServiceTests
 
 
         // Act
-        var result = await service.Add(task);
+        var result = await service.Add(task,userId);
 
 
         // Assert
@@ -52,7 +54,7 @@ public class TaskServiceTests
 
 
         // Act
-        var result = await service.Add(task);
+        var result = await service.Add(task,userId);
 
 
         // Assert
@@ -83,7 +85,7 @@ public class TaskServiceTests
 
 
         // Act
-        var result = await service.Add(task);
+        var result = await service.Add(task,userId);
 
 
         // Assert
@@ -111,7 +113,7 @@ public class TaskServiceTests
             dueDate = DateTime.Now
         };
 
-        await repo.Add(task);
+        await repo.Add(task,userId);
 
 
         // zmiana danych
@@ -121,7 +123,7 @@ public class TaskServiceTests
 
 
         // Act
-        var result = await service.Update(task);
+        var result = await service.Update(task,userId);
 
 
         // Assert
@@ -155,16 +157,16 @@ public class TaskServiceTests
             dueDate = DateTime.Now
         };
 
-        await repo.Add(task);
+        await service.Add(task,userId);
 
 
         // Act
-        var result = await service.Delete(task);
+        var result = await service.Delete(task,userId);
 
 
         // Assert
         Assert.True(result.Success);
-
+        Console.WriteLine(repo.Tasks.Count);
         Assert.Empty(repo.Tasks);
     }
     [Fact]
@@ -178,7 +180,7 @@ public class TaskServiceTests
 
 
         // Act
-        var result = await service.Delete(null);
+        var result = await service.Delete(null,userId);
 
 
         // Assert
@@ -197,26 +199,29 @@ public class TaskServiceTests
         var service = new TaskService(repo, logger);
 
 
-        await repo.Add(new TaskItem
+        await service.Add(new TaskItem
         {
             id = 1,
             title = "Buy milk",
             priority = TaskItem.PriorityEnum.High
-        });
+        },
+        userId);
 
-        await repo.Add(new TaskItem
+        await service.Add(new TaskItem
         {
             id = 2,
             title = "Clean room",
             priority = TaskItem.PriorityEnum.Low
-        });
+        },
+        userId);
 
 
         // Act
         var result = await service.Search(
             "Buy",
             "High",
-            CancellationToken.None);
+            CancellationToken.None,
+            userId);
 
 
         // Assert
@@ -241,18 +246,20 @@ public class TaskServiceTests
             id = 1,
             title = "Task 1",
             priority = TaskItem.PriorityEnum.Low
-        });
+        },
+        userId);
 
         await repo.Add(new TaskItem
         {
             id = 2,
             title = "Task 2",
             priority = TaskItem.PriorityEnum.High
-        });
+        },
+        userId);
 
 
         // Act
-        var result = await service.GetAll(CancellationToken.None);
+        var result = await service.GetAll(CancellationToken.None,userId);
 
 
         // Assert

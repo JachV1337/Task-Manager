@@ -55,7 +55,7 @@ namespace Task_Manager.Core.Services
             return Result.Ok();
         }
 
-        public async Task<Result> Delete(TaskItem item, int userId)
+        public async Task<Result> Delete(TaskItem? item, int userId)
         {
             if (item == null)
                 return Result.Fail("Item not found.");

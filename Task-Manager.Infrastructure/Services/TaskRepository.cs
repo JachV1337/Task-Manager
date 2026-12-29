@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.VisualBasic;
 using System.Diagnostics;
+using Task_Manager.Core.Common;
 using Task_Manager.Core.Interface;
 using Task_Manager.Core.Model;
 using Task_Manager.Infrastructure.Data;
@@ -80,7 +81,7 @@ public class TaskRepository : ITaskRepository
     }
 
 
-    public async Task Add(TaskItem item, int userId)
+    public async Task<Result> Add(TaskItem item, int userId)
     {
         var taskEntity = ConvertToEntity(item,userId);
 
@@ -90,6 +91,8 @@ public class TaskRepository : ITaskRepository
 
 
         item.id = taskEntity.Id;
+
+        return Result.Ok();
     }
 
 
@@ -116,7 +119,7 @@ public class TaskRepository : ITaskRepository
     }
 
 
-    public async Task Update(TaskItem item, int userId)
+    public async Task<Result> Update(TaskItem item, int userId)
     {
         var taskEntity = await _db.Tasks
             .FirstOrDefaultAsync(t =>
@@ -125,7 +128,7 @@ public class TaskRepository : ITaskRepository
 
 
         if (taskEntity == null)
-            return;
+            return Result.Fail("Can't be null");
 
 
         taskEntity.Title = item.title;
@@ -138,23 +141,29 @@ public class TaskRepository : ITaskRepository
         _db.Tasks.Update(taskEntity);
 
         await _db.SaveChangesAsync();
+
+        return Result.Ok();
     }
 
 
-    public async Task Delete(TaskItem item)
+    public async Task<Result> Delete(TaskItem? item)
     {
+        if (item is null)
+            return Result.Fail("Can't be null");
         var taskEntity = await _db.Tasks
             .FirstOrDefaultAsync(t =>
                 t.Id == item.id);
 
 
-        if (taskEntity == null)
-            return;
+        if (taskEntity is null)
+            return Result.Fail("Can't be null");
 
 
         _db.Tasks.Remove(taskEntity);
 
         await _db.SaveChangesAsync();
+
+        return Result.Ok();
     }
 
     public TaskItem ConvertToItem(TaskEntity taskEntity)

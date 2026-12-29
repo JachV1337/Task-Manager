@@ -1,12 +1,181 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "F:\\Apps\\Task-Manager\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B311D232-4A9E-EE28-5D49-F20CAE92255E}|Task-Manager.Tests\\Task-Manager.Tests.csproj|f:\\apps\\task-manager\\task-manager.tests\\tasksservicetest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B311D232-4A9E-EE28-5D49-F20CAE92255E}|Task-Manager.Tests\\Task-Manager.Tests.csproj|solutionrelative:task-manager.tests\\tasksservicetest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B311D232-4A9E-EE28-5D49-F20CAE92255E}|Task-Manager.Tests\\Task-Manager.Tests.csproj|f:\\apps\\task-manager\\task-manager.tests\\faketaskrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B311D232-4A9E-EE28-5D49-F20CAE92255E}|Task-Manager.Tests\\Task-Manager.Tests.csproj|solutionrelative:task-manager.tests\\faketaskrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09FE47FD-4CDC-4D55-AB40-98E4FDDBB9AE}|Task-Manager.Core\\Task-Manager.Core.csproj|f:\\apps\\task-manager\\task-manager.core\\services\\taskservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09FE47FD-4CDC-4D55-AB40-98E4FDDBB9AE}|Task-Manager.Core\\Task-Manager.Core.csproj|solutionrelative:task-manager.core\\services\\taskservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9ACE33A5-3C7F-4CD4-AF7A-ED2789C3E5C1}|Task-Manager.Infrastructure\\Task-Manager.Infrastructure.csproj|f:\\apps\\task-manager\\task-manager.infrastructure\\services\\taskrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9ACE33A5-3C7F-4CD4-AF7A-ED2789C3E5C1}|Task-Manager.Infrastructure\\Task-Manager.Infrastructure.csproj|solutionrelative:task-manager.infrastructure\\services\\taskrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09FE47FD-4CDC-4D55-AB40-98E4FDDBB9AE}|Task-Manager.Core\\Task-Manager.Core.csproj|f:\\apps\\task-manager\\task-manager.core\\interface\\itaskrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09FE47FD-4CDC-4D55-AB40-98E4FDDBB9AE}|Task-Manager.Core\\Task-Manager.Core.csproj|solutionrelative:task-manager.core\\interface\\itaskrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09FE47FD-4CDC-4D55-AB40-98E4FDDBB9AE}|Task-Manager.Core\\Task-Manager.Core.csproj|f:\\apps\\task-manager\\task-manager.core\\common\\result.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09FE47FD-4CDC-4D55-AB40-98E4FDDBB9AE}|Task-Manager.Core\\Task-Manager.Core.csproj|solutionrelative:task-manager.core\\common\\result.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\annao\\AppData\\Roaming\\Microsoft\\UserSecrets\\1e4d2368-48da-4347-af84-d391088568a8\\secrets.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02F4D653-305D-4858-B4AA-49E9C4D43A49}|Task_Manager.API\\Task_Manager.API.csproj|f:\\apps\\task-manager\\task_manager.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{02F4D653-305D-4858-B4AA-49E9C4D43A49}|Task_Manager.API\\Task_Manager.API.csproj|solutionrelative:task_manager.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Result.cs",
+              "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager.Core\\Common\\Result.cs",
+              "RelativeDocumentMoniker": "Task-Manager.Core\\Common\\Result.cs",
+              "ToolTip": "F:\\Apps\\Task-Manager\\Task-Manager.Core\\Common\\Result.cs",
+              "RelativeToolTip": "Task-Manager.Core\\Common\\Result.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-29T20:26:01.094Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "TaskService.cs",
+              "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager.Core\\Services\\TaskService.cs",
+              "RelativeDocumentMoniker": "Task-Manager.Core\\Services\\TaskService.cs",
+              "ToolTip": "F:\\Apps\\Task-Manager\\Task-Manager.Core\\Services\\TaskService.cs",
+              "RelativeToolTip": "Task-Manager.Core\\Services\\TaskService.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAmwDkAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-29T20:17:17.417Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "TaskRepository.cs",
+              "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager.Infrastructure\\Services\\TaskRepository.cs",
+              "RelativeDocumentMoniker": "Task-Manager.Infrastructure\\Services\\TaskRepository.cs",
+              "ToolTip": "F:\\Apps\\Task-Manager\\Task-Manager.Infrastructure\\Services\\TaskRepository.cs",
+              "RelativeToolTip": "Task-Manager.Infrastructure\\Services\\TaskRepository.cs",
+              "ViewState": "AgIAAEkAAAAAAAAAAAAewF4AAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-29T20:11:48.37Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "TasksServiceTest.cs",
+              "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager.Tests\\TasksServiceTest.cs",
+              "RelativeDocumentMoniker": "Task-Manager.Tests\\TasksServiceTest.cs",
+              "ToolTip": "F:\\Apps\\Task-Manager\\Task-Manager.Tests\\TasksServiceTest.cs",
+              "RelativeToolTip": "Task-Manager.Tests\\TasksServiceTest.cs",
+              "ViewState": "AgIAAMgAAAAAAAAAAAAcwOQAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-29T17:51:00.951Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ITaskRepository.cs",
+              "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager.Core\\Interface\\ITaskRepository.cs",
+              "RelativeDocumentMoniker": "Task-Manager.Core\\Interface\\ITaskRepository.cs",
+              "ToolTip": "F:\\Apps\\Task-Manager\\Task-Manager.Core\\Interface\\ITaskRepository.cs",
+              "RelativeToolTip": "Task-Manager.Core\\Interface\\ITaskRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-29T16:18:17.877Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "FakeTaskRepository.cs",
+              "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task-Manager.Tests\\FakeTaskRepository.cs",
+              "RelativeDocumentMoniker": "Task-Manager.Tests\\FakeTaskRepository.cs",
+              "ToolTip": "F:\\Apps\\Task-Manager\\Task-Manager.Tests\\FakeTaskRepository.cs",
+              "RelativeToolTip": "Task-Manager.Tests\\FakeTaskRepository.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAIwDwAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-29T16:10:18.556Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Program.cs",
+              "DocumentMoniker": "F:\\Apps\\Task-Manager\\Task_Manager.API\\Program.cs",
+              "RelativeDocumentMoniker": "Task_Manager.API\\Program.cs",
+              "ToolTip": "F:\\Apps\\Task-Manager\\Task_Manager.API\\Program.cs",
+              "RelativeToolTip": "Task_Manager.API\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAABOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-29T13:06:46.685Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "secrets.json",
+              "DocumentMoniker": "C:\\Users\\annao\\AppData\\Roaming\\Microsoft\\UserSecrets\\1e4d2368-48da-4347-af84-d391088568a8\\secrets.json",
+              "ToolTip": "C:\\Users\\annao\\AppData\\Roaming\\Microsoft\\UserSecrets\\1e4d2368-48da-4347-af84-d391088568a8\\secrets.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAADBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-22T13:40:07.424Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

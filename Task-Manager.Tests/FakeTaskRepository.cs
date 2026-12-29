@@ -4,9 +4,10 @@ using Task_Manager.Core.Model;
 
 namespace Task_Manager.Tests;
 
-public class FakeTaskRepository
+public class FakeTaskRepository : ITaskRepository
 {
     private readonly List<TaskItem> _tasks = new();
+    public List<TaskItem> Tasks => _tasks;
 
     public Task<List<TaskItem>> GetAll(
         CancellationToken token,
@@ -30,21 +31,54 @@ public class FakeTaskRepository
     }
 
 
-    public Task Add(
+    public Task<Result> Add(
         TaskItem task,
         int userId)
     {
         task.UserId = userId;
         _tasks.Add(task);
 
-        return Task.CompletedTask;
+        return Task.FromResult(Result.Ok());
+    }
+
+    public Task<Result> Delete(TaskItem? item)
+    {
+        if(item is null)
+        {
+            return Task.FromResult(
+            Result.Fail("Can't be null")
+            );
+        }
+        var taskToRemove = _tasks.FirstOrDefault(t => t.id == item.id);
+
+        if (taskToRemove is null)
+        {
+            return Task.FromResult(
+            Result.Fail("Can't be null")
+            );
+        }
+
+        _tasks.Remove(taskToRemove);
+        return Task.FromResult(
+            Result.Ok()
+            );
+    }
+
+    public Task<List<TaskItem>> GetAll(int userId, CancellationToken ct)
+    {
+        var tasks = _tasks.FindAll(t => t.UserId == userId);
+        return Task.FromResult(
+            tasks
+            );
     }
 
 
-    public Task Update(
+    public Task<Result> Update(
         TaskItem task,
         int userId)
     {
+        if (task is null)
+            return Task.FromResult(Result.Fail("Can't be null"));
         var existing = _tasks.FirstOrDefault(
             x => x.id == task.id &&
                  x.UserId == userId);
@@ -55,15 +89,11 @@ public class FakeTaskRepository
             existing.description = task.description;
         }
 
-        return Task.CompletedTask;
+        return Task.FromResult(Result.Ok());
     }
 
 
-    public Task<List<TaskItem>> Search(
-        string searchText,
-        int userId,
-        CancellationToken token,
-        int dummy = 0)
+    public Task<List<TaskItem>> Search(string searchText, int priorityInt, CancellationToken token, int userId)
     {
         var result = _tasks
             .Where(x =>

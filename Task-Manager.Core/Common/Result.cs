@@ -8,7 +8,7 @@ namespace Task_Manager.Core.Common
     {
         public bool Success { get; set; }
 
-        public string ErrorMessage { get; set; }
+        public string? ErrorMessage { get; set; }
 
 
         public static Result Ok()

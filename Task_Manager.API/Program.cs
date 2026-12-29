@@ -9,7 +9,7 @@ using Task_Manager.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Use "DefaultConnection" when connecting to the server and localhost to test
 var connectionString =
     builder.Configuration.GetConnectionString("DefaultConnection");
 
