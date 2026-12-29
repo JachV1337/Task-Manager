@@ -30,7 +30,8 @@ The solution consists of the following projects:
 
 Make sure you have installed:
 
-- [.NET SDK](https://dotnet.microsoft.com/download)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download)
+- [PostgreSQL](https://www.postgresql.org/download/)
 - [Git](https://git-scm.com/)
 - [Docker](https://www.docker.com/) (optional)
 
@@ -59,6 +60,82 @@ dotnet restore
 ```bash
 dotnet build
 ```
+
+## Configuration
+
+Before running the application, configure the required User Secrets.
+
+### 1. Initialize User Secrets
+
+In the project directory, run:
+
+```bash
+dotnet user-secrets init
+```
+
+### 2. Configure required secrets
+
+Set the following secrets:
+
+```bash
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "YOUR_CONNECTION_STRING"
+dotnet user-secrets set "Jwt:Secret" "YOUR_JWT_SECRET"
+```
+
+Replace the placeholder values with your own credentials.
+
+### 3. Verify configuration
+
+To check configured secrets, run:
+
+```bash
+dotnet user-secrets list
+```
+
+### 4. Install Entity Framework Core tools
+
+Install the EF Core CLI tools:
+
+```bash
+dotnet tool install --global dotnet-ef
+```
+
+If already installed, update them:
+
+```bash
+dotnet tool update --global dotnet-ef
+```
+
+### 5. Apply database migrations
+
+Create or update the database using existing migrations:
+
+```bash
+dotnet ef database update
+```
+
+If migrations are located in a separate project, specify the appropriate project paths:
+
+```bash
+dotnet ef database update --project PATH_TO_DATA_PROJECT --startup-project PATH_TO_API_PROJECT
+```
+
+### 6. Run the application
+
+```bash
+dotnet restore
+dotnet build
+dotnet run
+```
+
+The application should now be running.
+
+### Important
+
+- Never commit real secrets or credentials to the repository.
+- User Secrets are stored locally and are not shared through GitHub.
+- Each developer must configure their own secrets.
+- For production, configure secrets using environment variables or a dedicated secrets manager.
 
 ### Running Tests
 
