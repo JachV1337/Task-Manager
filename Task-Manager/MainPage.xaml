@@ -11,7 +11,7 @@
             Padding="30,0"
             Spacing="25">
             <HorizontalStackLayout Spacing="10">
-                <Entry Text="{Binding SearchBarText}" Placeholder="Search tasks..." WidthRequest="400"/>
+                <Entry Text="{Binding SearchBarText}" Placeholder="Search tasks..." PlaceholderColor="{AppThemeBinding Light=#475569, Dark=#CBD5E1}" WidthRequest="400"/>
                 <Picker Title="Filter by Priority" ItemsSource="{Binding Priorities}" SelectedItem="{Binding SelectedPriority}"></Picker>
             </HorizontalStackLayout>
             <ActivityIndicator
@@ -37,7 +37,7 @@
                             <VerticalStackLayout Spacing="5">
                                 <HorizontalStackLayout Spacing="5">
                                     <CheckBox IsChecked="{Binding isCompleted}"/>
-                                    <Label VerticalOptions="Center" Text="{Binding title}" FontSize="Medium"/>
+                                    <Label VerticalOptions="Center" Text="{Binding title}" Style="{StaticResource TaskTitleStyle}"/>
                                 </HorizontalStackLayout>
                                 <Label Text="{Binding description}" Style="{StaticResource TaskMetaStyle}"/>
                                 <Label Text="{Binding priority}" Style="{StaticResource TaskMetaStyle}"/>

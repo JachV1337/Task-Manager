@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Task_Manager.EditTaskPage"
              Title="EditTaskPage">
-    <VerticalStackLayout Spacing="20">
+    <VerticalStackLayout Padding="30,40" Spacing="20">
         <Entry Placeholder="Task title" Text="{Binding Title}"/>
         <Entry Placeholder="Task description" Text="{Binding Description}"/>
         <DatePicker Date="{Binding DueDate}"/>

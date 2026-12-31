@@ -4,7 +4,7 @@
              x:Class="Task_Manager.RegisterPage"
              Title="RegisterPage">
     <Grid>
-        <VerticalStackLayout Spacing="20">
+        <VerticalStackLayout Padding="30,40" Spacing="20">
         <Label HorizontalOptions="Center" Text="Name:"/>
         <Entry Placeholder="Nathan..." Text="{Binding Name}" WidthRequest="400"/>
 

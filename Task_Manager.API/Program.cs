@@ -9,9 +9,9 @@ using Task_Manager.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Use "DefaultConnection" when connecting to the server and localhost to test
+// Use "DefaultConnection" when connecting to the server and Localhost to test
 var connectionString =
-    builder.Configuration.GetConnectionString("DefaultConnection");
+    builder.Configuration.GetConnectionString("Localhost");
 
 if (string.IsNullOrWhiteSpace(connectionString))
 {

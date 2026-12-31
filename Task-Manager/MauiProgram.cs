@@ -25,16 +25,17 @@ namespace Task_Manager
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
-
+            string UriLocal = "http://localhost:5087";
+            string UriServer = "https://task-manager-kw91.onrender.com/";
             builder.Services.AddSingleton<IUserRepository, UserRepository>();
             builder.Services.AddHttpClient<ITaskApiService, TaskApiService>(client =>
             {
-                client.BaseAddress = new Uri("https://task-manager-kw91.onrender.com/");
+                client.BaseAddress = new Uri(UriLocal);
             })
             .AddHttpMessageHandler<AuthHeaderHandler>();
             builder.Services.AddHttpClient<AuthApiService>(client =>
             {
-                client.BaseAddress = new Uri("https://task-manager-kw91.onrender.com/");
+                client.BaseAddress = new Uri(UriLocal);
             });
             builder.Services.AddTransient<AuthHeaderHandler>();
              builder.Services.AddSingleton<ViewModel.MainPageViewModel>();
