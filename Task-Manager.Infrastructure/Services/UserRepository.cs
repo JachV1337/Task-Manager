@@ -40,7 +40,6 @@ namespace Task_Manager.Infrastructure.Services
             await _context.SaveChangesAsync(ct);
         }
 
-
         private User MapToModel(UserEntity entity)
         {
             return new User

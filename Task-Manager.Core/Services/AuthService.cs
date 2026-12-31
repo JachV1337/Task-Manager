@@ -4,6 +4,7 @@ using System.Net.Security;
 using System.Text;
 using BCrypt.Net;
 using Task_Manager.Core.DTO;
+using Task_Manager.Core.Interface;
 using Task_Manager.Core.Model;
 namespace Task_Manager.Core.Services
 {
@@ -11,11 +12,13 @@ namespace Task_Manager.Core.Services
     {
         private readonly JwtService _jwtService;
         private readonly IUserRepository _userRepository;
+        private readonly IRefreshTokenRepository _refreshTokenRepository;
 
-        public AuthService(IUserRepository userRepository, JwtService jwtService)
+        public AuthService(IUserRepository userRepository, JwtService jwtService, IRefreshTokenRepository refreshTokenRepository)
         {
             _userRepository = userRepository;
             _jwtService = jwtService;
+            _refreshTokenRepository = refreshTokenRepository;
         }
 
         public async Task RegisterAsync(RegisterDto dto)
@@ -54,11 +57,22 @@ namespace Task_Manager.Core.Services
                 return null;
             }
 
-            var token = _jwtService.GenerateToken(existingUser);
+            var refreshToken = new RefreshToken
+            {
+                Id = Guid.NewGuid(),
+                UserId = existingUser.Id,
+                Token = _jwtService.GenerateRefreshToken(),
+                ExpiresOnUtc = DateTime.UtcNow.AddDays(7)
+            };
+
+            await _refreshTokenRepository.SaveRefreshToken(refreshToken);
+
+            var accesToken = _jwtService.GenerateToken(existingUser);
 
             return new LoginResponseDto
             {
-                Token = token
+                AccesToken = accesToken,
+                RefreshToken = refreshToken.Token
             };
         }
     }

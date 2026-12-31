@@ -67,6 +67,7 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<JwtService>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+builder.Services.AddScoped<IRefreshTokenRepository ,RefreshTokenRepository>();
 builder.Services.AddScoped<TaskService>();
 
 
