@@ -31,6 +31,15 @@ namespace Task_Manager.Infrastructure.Services
         }
 
 
+        public async Task<User?> GetByIdAsync(int id)
+        {
+            var entity = await _context.Users
+                .Include(user => user.Role)
+                .FirstOrDefaultAsync(user => user.Id == id);
+
+            return entity == null ? null : MapToModel(entity);
+        }
+
         public async Task AddAsync(User user, CancellationToken ct)
         {
             var entity = MapToEntity(user);

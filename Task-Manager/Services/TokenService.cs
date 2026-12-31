@@ -3,14 +3,23 @@ using System.IdentityModel.Tokens.Jwt;
 
 public class TokenService : ITokenService
 {
-    public Task SaveAsync(string token)
-        => SecureStorage.SetAsync("auth_token", token);
+    public async Task SaveAsync(string accessToken, string refreshToken)
+    {
+        await SecureStorage.SetAsync("auth_token", accessToken);
+        await SecureStorage.SetAsync("refresh_token", refreshToken);
+    }
 
     public Task<string?> GetAsync()
         => SecureStorage.GetAsync("auth_token");
 
+    public Task<string?> GetRefreshTokenAsync()
+        => SecureStorage.GetAsync("refresh_token");
+
     public void Remove()
-        => SecureStorage.Remove("auth_token");
+    {
+        SecureStorage.Remove("auth_token");
+        SecureStorage.Remove("refresh_token");
+    }
 
     public async Task<bool> IsLoggedInAsync()
     {
@@ -35,8 +44,7 @@ public class TokenService : ITokenService
 
             if (jwt.ValidTo <= DateTime.UtcNow)
             {
-                Remove();
-                return false;
+                return !string.IsNullOrWhiteSpace(await GetRefreshTokenAsync());
             }
 
             return true;

@@ -52,7 +52,7 @@ public class JwtService
             issuer: _configuration["Jwt:Issuer"],
             audience: _configuration["Jwt:Audience"],
             claims: claims,
-            expires: DateTime.UtcNow.AddHours(2),
+            expires: DateTime.UtcNow.AddMinutes(10),
             signingCredentials: credentials);
 
 
@@ -62,5 +62,11 @@ public class JwtService
     public string GenerateRefreshToken()
     {
         return Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));
+    }
+
+    public string HashRefreshToken(string refreshToken)
+    {
+        return Convert.ToBase64String(
+            SHA256.HashData(Encoding.UTF8.GetBytes(refreshToken)));
     }
 }

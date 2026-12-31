@@ -1,6 +1,6 @@
 ﻿public interface ISessionService
 {
-    Task LoginAsync(string token);
+    Task LoginAsync(string accessToken, string refreshToken);
     Task LogoutAsync();
     Task<bool> IsLoggedInAsync();
 }

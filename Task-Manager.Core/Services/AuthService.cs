@@ -57,22 +57,76 @@ namespace Task_Manager.Core.Services
                 return null;
             }
 
-            var refreshToken = new RefreshToken
+            var rawRefreshToken = _jwtService.GenerateRefreshToken();
+            var refreshToken = CreateRefreshToken(existingUser.Id, rawRefreshToken);
+            await _refreshTokenRepository.SaveRefreshTokenAsync(refreshToken);
+
+            return CreateLoginResponse(existingUser, rawRefreshToken);
+        }
+
+        public async Task<LoginResponseDto?> RefreshAsync(RefreshTokenRequestDto dto)
+        {
+            if (string.IsNullOrWhiteSpace(dto.RefreshToken))
+            {
+                return null;
+            }
+
+            var nowUtc = DateTime.UtcNow;
+            var currentToken = await _refreshTokenRepository.GetByTokenAsync(
+                _jwtService.HashRefreshToken(dto.RefreshToken));
+
+            if (currentToken == null
+                || currentToken.RevokedOnUtc != null
+                || currentToken.ExpiresOnUtc <= nowUtc)
+            {
+                return null;
+            }
+
+            var user = await _userRepository.GetByIdAsync(currentToken.UserId);
+            if (user == null)
+            {
+                return null;
+            }
+
+            var rawRefreshToken = _jwtService.GenerateRefreshToken();
+            var replacement = CreateRefreshToken(user.Id, rawRefreshToken);
+            var rotated = await _refreshTokenRepository.RotateRefreshTokenAsync(
+                currentToken.Id,
+                replacement,
+                nowUtc);
+
+            return rotated ? CreateLoginResponse(user, rawRefreshToken) : null;
+        }
+
+        public async Task LogoutAsync(RefreshTokenRequestDto dto)
+        {
+            if (string.IsNullOrWhiteSpace(dto.RefreshToken))
+            {
+                return;
+            }
+
+            await _refreshTokenRepository.RevokeRefreshTokenAsync(
+                _jwtService.HashRefreshToken(dto.RefreshToken),
+                DateTime.UtcNow);
+        }
+
+        private RefreshToken CreateRefreshToken(int userId, string rawToken)
+        {
+            return new RefreshToken
             {
                 Id = Guid.NewGuid(),
-                UserId = existingUser.Id,
-                Token = _jwtService.GenerateRefreshToken(),
+                UserId = userId,
+                Token = _jwtService.HashRefreshToken(rawToken),
                 ExpiresOnUtc = DateTime.UtcNow.AddDays(7)
             };
+        }
 
-            await _refreshTokenRepository.SaveRefreshToken(refreshToken);
-
-            var accesToken = _jwtService.GenerateToken(existingUser);
-
+        private LoginResponseDto CreateLoginResponse(User user, string rawRefreshToken)
+        {
             return new LoginResponseDto
             {
-                AccesToken = accesToken,
-                RefreshToken = refreshToken.Token
+                AccessToken = _jwtService.GenerateToken(user),
+                RefreshToken = rawRefreshToken
             };
         }
     }

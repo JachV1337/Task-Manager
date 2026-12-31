@@ -63,7 +63,7 @@ namespace Task_Manager.ViewModel
 
                 if (result != null)
                 {
-                    await _sessionService.LoginAsync(result.Token);
+                    await _sessionService.LoginAsync(result.AccessToken, result.RefreshToken);
                 }
             }
             finally

@@ -35,5 +35,25 @@ namespace Task_Manager.API.Controllers
 
             return Ok(result);
         }
+
+        [HttpPost("refresh")]
+        public async Task<IActionResult> Refresh(RefreshTokenRequestDto dto)
+        {
+            var result = await _authService.RefreshAsync(dto);
+
+            if (result == null)
+            {
+                return Unauthorized();
+            }
+
+            return Ok(result);
+        }
+        [HttpPost("logout")]
+        public async Task<IActionResult> Logout(RefreshTokenRequestDto dto)
+        {
+            await _authService.LogoutAsync(dto);
+
+            return Ok();
+        }
     }
 }

@@ -2,8 +2,8 @@
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
 using System.Collections.Generic;
-using System.Text;
 using Task_Manager.Core.Model;
+using Task_Manager.Infrastructure.Entity;
 
 namespace Task_Manager.Infrastructure.Configurations
 {
@@ -12,9 +12,9 @@ namespace Task_Manager.Infrastructure.Configurations
         public void Configure(EntityTypeBuilder<RefreshToken> builder)
         {
             builder.HasKey(r => r.Id);
-            builder.Property(r => r.Token).HasMaxLength(200);
+            builder.Property(r => r.Token).IsRequired().HasMaxLength(200);
             builder.HasIndex(r => r.Token).IsUnique();
-            builder.HasOne(r => r.User).WithMany().HasForeignKey(r => r.UserId);
+            builder.HasOne<UserEntity>().WithMany().HasForeignKey(r => r.UserId);
         }
     }
 }

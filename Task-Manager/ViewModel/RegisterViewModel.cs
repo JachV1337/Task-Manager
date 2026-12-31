@@ -71,7 +71,7 @@ namespace Task_Manager.ViewModel
                     var responseLogin = await _authApiService.Login(loginDto);
                     if (responseLogin != null)
                     {
-                        await _sessionService.LoginAsync(responseLogin.Token);
+                        await _sessionService.LoginAsync(responseLogin.AccessToken, responseLogin.RefreshToken);
                     }
                 }
             }

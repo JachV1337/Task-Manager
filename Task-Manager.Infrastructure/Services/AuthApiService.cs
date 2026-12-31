@@ -36,4 +36,28 @@ public class AuthApiService
         return await response.Content
             .ReadFromJsonAsync<LoginResponseDto>();
     }
+
+    public async Task<LoginResponseDto?> Refresh(string refreshToken)
+    {
+        var response = await _client.PostAsJsonAsync(
+            "api/auth/refresh",
+            new RefreshTokenRequestDto { RefreshToken = refreshToken });
+
+        if (!response.IsSuccessStatusCode)
+        {
+            return null;
+        }
+
+        return await response.Content
+            .ReadFromJsonAsync<LoginResponseDto>();
+    }
+
+    public async Task<bool> Logout(string refreshToken)
+    {
+        var response = await _client.PostAsJsonAsync(
+            "api/auth/logout",
+            new RefreshTokenRequestDto { RefreshToken = refreshToken });
+
+        return response.IsSuccessStatusCode;
+    }
 }
