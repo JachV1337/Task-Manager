@@ -40,7 +40,7 @@
                                 </HorizontalStackLayout>
                                 <Label Text="{Binding description}" Style="{StaticResource TaskMetaStyle}"/>
                                 <Label Text="{Binding priority}" Style="{StaticResource TaskMetaStyle}"/>
-                                <Label Text="{Binding dueDate}" Style="{StaticResource TaskMetaStyle}"/>
+                                <Label Text="{Binding dueDate, StringFormat='{0:d}'}" Style="{StaticResource TaskMetaStyle}"/>
                                 <Button
                                     Text="Delete"
                                     Style="{StaticResource DangerButtonStyle}"
