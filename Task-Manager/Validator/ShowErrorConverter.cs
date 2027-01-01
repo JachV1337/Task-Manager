@@ -20,7 +20,11 @@ public class ShowErrorConverter : IValueConverter
 
         var property = parameter as string;
         return validationResult.Errors
-          .FirstOrDefault(x => x.PropertyName.Split(".").LastOrDefault() == property)?
+          .FirstOrDefault(x =>
+              string.Equals(
+                  x.PropertyName.Split('.').LastOrDefault(),
+                  property,
+                  StringComparison.Ordinal))?
           .ErrorMessage;
     }
 

@@ -40,6 +40,7 @@ namespace Task_Manager
                 client.BaseAddress = new Uri(UriLocal);
             });
             builder.Services.AddValidatorsFromAssemblyContaining<AddTaskViewModelValidator>(ServiceLifetime.Transient);
+            builder.Services.AddValidatorsFromAssemblyContaining<EditTaskViewModelValidator>(ServiceLifetime.Transient);
             builder.Services.AddTransient<AuthHeaderHandler>();
              builder.Services.AddSingleton<ViewModel.MainPageViewModel>();
              builder.Services.AddTransient<ViewModel.LoginViewModel>();

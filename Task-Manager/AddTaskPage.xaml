@@ -19,9 +19,6 @@
         <controls:ValidationEntry Placeholder="Task title"
                Text="{Binding TaskTitle}"
                IsRequired="True"
-               Error="{Binding ValidationResult,
-                   Converter={StaticResource ShowErrorConverter},
-                   ConverterParameter={x:Static validator:AddTaskViewModelValidator.TaskTitle}}" 
                SemanticProperties.Description="TaskTitle"
                Unfocused="OnFieldUnfocused"/>
         <Label
@@ -32,9 +29,6 @@
             FontSize="12" />
         <controls:ValidationEntry Placeholder="Task description"
                Text="{Binding TaskDescription}"
-               Error="{Binding ValidationResult,
-                   Converter={StaticResource ShowErrorConverter},
-                   ConverterParameter={x:Static validator:AddTaskViewModelValidator.TaskDescription}}" 
                SemanticProperties.Description="TaskDescription"
                Unfocused="OnFieldUnfocused"/>
         <Label

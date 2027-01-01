@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
+using FluentValidation;
 using Microsoft.VisualBasic;
 using System.Diagnostics;
 using Task_Manager.Core.DTO;
@@ -11,19 +12,16 @@ using static Task_Manager.Core.Model.TaskItem;
 namespace Task_Manager.ViewModel;
 
 [QueryProperty(nameof(Task), "Task")]
-public partial class EditTaskViewModel : ObservableObject
+public partial class EditTaskViewModel : BaseViewModel<EditTaskViewModel>
 {
     private readonly ITaskApiService _taskApiService;
-
-    [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
-    private bool isBusy;
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
     private string title = string.Empty;
 
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
     private string description = string.Empty;
 
     [ObservableProperty]
@@ -42,9 +40,20 @@ public partial class EditTaskViewModel : ObservableObject
         Enum.GetValues(typeof(PriorityEnum));
 
 
-    public EditTaskViewModel(ITaskApiService taskApiService)
+    public EditTaskViewModel(ITaskApiService taskApiService,
+        IValidator<EditTaskViewModel> validator)
+        : base(validator)
     {
         _taskApiService = taskApiService;
+        PropertyChanged += (_, e) =>
+        {
+            Debug.WriteLine($"PropertyChanged: {e.PropertyName}");
+
+            if (e.PropertyName == nameof(IsBusy))
+            {
+                SaveCommand.NotifyCanExecuteChanged();
+            }
+        };
     }
 
 
@@ -118,8 +127,6 @@ public partial class EditTaskViewModel : ObservableObject
 
     private bool CanSaveTask()
     {
-        return !IsBusy
-            && !string.IsNullOrWhiteSpace(Title)
-            && Title.Length > 3;
+        return !IsBusy && IsValid();
     }
 }

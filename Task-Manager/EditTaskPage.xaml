@@ -1,11 +1,37 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:validator="clr-namespace:Task_Manager.Validator"
              x:Class="Task_Manager.EditTaskPage"
-             Title="EditTaskPage">
+             Title="EditTaskPage"
+             xmlns:controls="clr-namespace:Task_Manager.Controls">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <validator:ShowErrorConverter x:Key="ShowErrorConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
     <VerticalStackLayout Padding="30,40" Spacing="20">
-        <Entry Placeholder="Task title" Text="{Binding Title}"/>
-        <Entry Placeholder="Task description" Text="{Binding Description}"/>
+        <controls:ValidationEntry Placeholder="Task title" Text="{Binding Title}"
+                                    IsRequired="True"
+                                    SemanticProperties.Description="Title"
+                                    Unfocused="OnFieldUnfocused"/>
+        <Label
+            Text="{Binding ValidationResult,
+            Converter={StaticResource ShowErrorConverter},
+            ConverterParameter={x:Static validator:EditTaskViewModelValidator.Title}}"
+            TextColor="Red"
+            FontSize="12" />
+        <controls:ValidationEntry Placeholder="Task description" Text="{Binding Description}"
+                                    SemanticProperties.Description="Description"
+                                    Unfocused="OnFieldUnfocused"/>
+        <Label
+            Text="{Binding ValidationResult,
+            Converter={StaticResource ShowErrorConverter},
+            ConverterParameter={x:Static validator:EditTaskViewModelValidator.Description}}"
+            TextColor="Red"
+            FontSize="12" />
+        
         <DatePicker Date="{Binding DueDate}"/>
         <Picker Title="Priority"
                 ItemsSource="{Binding Priorities}"
