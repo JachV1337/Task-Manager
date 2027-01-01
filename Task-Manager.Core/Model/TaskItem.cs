@@ -9,7 +9,7 @@ namespace Task_Manager.Core.Model
         public int id { get; set; }
         [Required(ErrorMessage = "Title is required.")]
         [MinLength(3, ErrorMessage = "Title must be at least 3 characters long.")]
-        [MaxLength(100, ErrorMessage = "Title cannot exceed 100 characters.")]
+        [MaxLength(200, ErrorMessage = "Title cannot exceed 200 characters.")]
         public string title { get; set; } = "";
 
         public string description { get; set; } = "";

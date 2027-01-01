@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Maui;
+using FluentValidation;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -6,6 +7,7 @@ using Task_Manager.Core.Interface;
 using Task_Manager.Core.Services;
 using Task_Manager.Infrastructure.Services;
 using Task_Manager.Services;
+using Task_Manager.Validator;
 namespace Task_Manager
 {
     public static class MauiProgram
@@ -37,6 +39,7 @@ namespace Task_Manager
             {
                 client.BaseAddress = new Uri(UriLocal);
             });
+            builder.Services.AddValidatorsFromAssemblyContaining<AddTaskViewModelValidator>(ServiceLifetime.Transient);
             builder.Services.AddTransient<AuthHeaderHandler>();
              builder.Services.AddSingleton<ViewModel.MainPageViewModel>();
              builder.Services.AddTransient<ViewModel.LoginViewModel>();

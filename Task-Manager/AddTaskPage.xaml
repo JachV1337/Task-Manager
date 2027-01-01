@@ -1,25 +1,61 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Task_Manager.AddTaskPage"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:validator="clr-namespace:Task_Manager.Validator"
+             xmlns:controls="clr-namespace:Task_Manager.Controls"
+             x:Class="Task_Manager.AddTaskPage"
              Title="AddTaskPage">
 
     <ContentPage.Resources>
         <ResourceDictionary>
             <toolkit:InvertedBoolConverter x:Key="InverseBoolConverter" />
+            <validator:ShowErrorConverter x:Key="ShowErrorConverter" />
         </ResourceDictionary>
     </ContentPage.Resources>
 
     <VerticalStackLayout Padding="30,40" Spacing="20">
-        <Entry Placeholder="Task title" Text="{Binding TaskTitle}"/>
-        <Entry Placeholder="Task description" Text="{Binding TaskDescription}"/>
+
+        <controls:ValidationEntry Placeholder="Task title"
+               Text="{Binding TaskTitle}"
+               IsRequired="True"
+               Error="{Binding ValidationResult,
+                   Converter={StaticResource ShowErrorConverter},
+                   ConverterParameter={x:Static validator:AddTaskViewModelValidator.TaskTitle}}" 
+               SemanticProperties.Description="TaskTitle"
+               Unfocused="OnFieldUnfocused"/>
+        <Label
+            Text="{Binding ValidationResult,
+            Converter={StaticResource ShowErrorConverter},
+            ConverterParameter={x:Static validator:AddTaskViewModelValidator.TaskTitle}}"
+            TextColor="Red"
+            FontSize="12" />
+        <controls:ValidationEntry Placeholder="Task description"
+               Text="{Binding TaskDescription}"
+               Error="{Binding ValidationResult,
+                   Converter={StaticResource ShowErrorConverter},
+                   ConverterParameter={x:Static validator:AddTaskViewModelValidator.TaskDescription}}" 
+               SemanticProperties.Description="TaskDescription"
+               Unfocused="OnFieldUnfocused"/>
+        <Label
+            Text="{Binding ValidationResult,
+            Converter={StaticResource ShowErrorConverter},
+            ConverterParameter={x:Static validator:AddTaskViewModelValidator.TaskDescription}}"
+            TextColor="Red"
+            FontSize="12" />
+
         <Picker Title="Select Priority"
-        ItemsSource="{Binding Priorities}"
-        SelectedItem="{Binding SelectedPriority}" />
+                ItemsSource="{Binding Priorities}"
+                SelectedItem="{Binding SelectedPriority}" />
+
         <DatePicker MinimumDate="{Binding MinimumDate}"
-        MaximumDate="{Binding MaximumDate}"
-        Date="{Binding SelectedDate}" />
-        <Button Text="Add Task" Command="{Binding SaveTaskCommand}" IsEnabled="{Binding IsBusy,Converter={StaticResource InverseBoolConverter}}"/>
+                    MaximumDate="{Binding MaximumDate}"
+                    Date="{Binding SelectedDate}" />
+
+        <Button Text="Add Task"
+                Command="{Binding SaveTaskCommand}"
+                IsEnabled="{Binding IsBusy,
+                    Converter={StaticResource InverseBoolConverter}}" />
+
     </VerticalStackLayout>
 </ContentPage>
