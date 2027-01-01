@@ -24,7 +24,6 @@
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Border Style="{StaticResource TaskCardStyle}">
-                            <!-- W .NET 9/10 CornerRadius jest ustawiany TYLKO tutaj, w StrokeShape -->
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="5" />
                             </Border.StrokeShape>
